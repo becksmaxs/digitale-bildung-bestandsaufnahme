@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitale Bildung im Unterricht</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<script src="daten/kmk-rahmen.js"></script>
+<script src="daten/schule.js"></script>
+<style>
+/* VOICE work: Arbeitsmittel für Fachkonferenzen, sachlich und ruhig
+   IDEA der Matrixbogen der Fachkonferenz: Teilkompetenz × Jahrgang, wie das Fachblatt der Excel
+   PICTURE die Matrix selbst, darüber die Prüfhilfe als zwei Wege zu „zählt“
+   COLOUR Weiß, MaxS-Blau #5DA7CA als Band, Hellblau #B0DEEE, Eingabegelb wie in der Excel, Kerngrün
+   TYPE Figtree 800 + Figtree
+   LAYOUT Band mit Titel und Schritten; Definition zweispaltig; Matrix volle Breite; Export in drei Spalten, mobil gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#fdfffe,#0f1a20);--ink:light-dark(#14232b,#e8f2f6);--mut:light-dark(#5c6a71,#9fb2bb);--blue:#5DA7CA;--deep:light-dark(#1f6488,#8fcbe6);--sky:light-dark(#e3f3f9,#16303c);--line:light-dark(#b7b7b7,#3a4d57);--in:light-dark(#fffde7,#2b2a17);--kern:light-dark(#e2efda,#1d3320);--kernink:light-dark(#2e5b1f,#a9d99a);--ki:light-dark(#0d4f73,#b0deee);--warn:light-dark(#fff1cc,#3a2f10);--card:light-dark(#ffffff,#13232b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em;text-wrap:balance}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--deep);background:var(--card);color:var(--deep);font-weight:600;cursor:pointer}.btn.pri{background:var(--deep);color:var(--bg)}.btn:focus-visible,.cell:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ph{background:#ffe94d;color:#14232b;padding:0 4px;border-radius:3px}.small{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#0c2430}.top h1{font-size:clamp(32px,4.6vw,50px);max-width:16ch}.top p{max-width:62ch;margin:.2em 0 0;font-size:17px}
+.tophead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}.steps a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:#fdfffe;color:#14232b;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:600;min-height:56px}.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#b0deee;font-size:18px}.steps span{font-weight:400;display:block;font-size:14px;color:#46565e}
+@media(max-width:760px){.tophead{grid-template-columns:1fr}}
+</style>
+<header class="band top">
+  <div class="wrap tophead">
+    <div>
+      <h1>Digitale Bildung im Unterricht <span data-cfg="schuleGenitiv"></span></h1>
+      <p>Hier trägt Ihre Fachschaft ein, in welchen Unterrichtseinheiten die Kompetenzen des KMK-Rahmens „Bildung in der digitalen Welt“ (Fassung 2026) schon bearbeitet werden. Die Übersicht ist ein Gesprächsanlass für die Fachkonferenz, kein Kontrollinstrument. Sie fließt in die Überarbeitung des Mediencurriculums ein.</p>
+    </div>
+    <ol class="steps">
+      <li><a href="#definition"><b>1</b><div>Prüfen: Zählt die Einheit?<span>Arbeitsdefinition und Prüfhilfe</span></div></a></li>
+      <li><a href="#matrix"><b>2</b><div>Eintragen<span>Fach und Jahrgänge wählen, Zelle antippen</span></div></a></li>
+      <li><a href="#export"><b>3</b><div>Abgeben<span>CSV-Datei speichern und in IServ ablegen</span></div></a></li>
+    </ol>
+  </div>
+</header>
+
+<style>
+.def{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.5vw,48px)}
+.status{background:var(--sky);border-left:4px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 16px;font-size:15px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.way{border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}.way h3{color:var(--deep)}.way ul{margin:.4em 0 0;padding-left:1.1em;font-size:15px}
+.no{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:14px}.no ul{margin:.3em 0 0;padding-left:1.1em;font-size:15px}
+.chk{background:var(--card);border:2px solid var(--blue);border-radius:14px;padding:18px}.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.q p{margin:0}.q p small{display:block;color:var(--mut);font-size:14px}
+.yn{display:flex;gap:6px}.yn button{min-width:56px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}.yn button[aria-pressed=true]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+.res{margin-top:14px;padding:14px;border-radius:10px;background:var(--sky);font-weight:600;min-height:3.2em}.res.ok{background:var(--kern);color:var(--kernink)}.res.not{background:var(--warn)}
+.kirule{margin-top:16px;padding:14px;border-radius:10px;border:1.5px solid var(--ki)}.kirule b{color:var(--ki)}
+@media(max-width:860px){.def{grid-template-columns:1fr}}@media(max-width:560px){.ways{grid-template-columns:1fr}.q{grid-template-columns:1fr}}
+</style>
+<section class="band" id="definition">
+  <div class="wrap def">
+    <div>
+      <h2>Wann gilt eine Unterrichtseinheit als „digital“?</h2>
+      <p class="status"><b>Arbeitsdefinition für diese Erhebung.</b> Sie wird nach der Auswertung gemeinsam mit dem überarbeiteten Mediencurriculum beschlossen. Fälle, die sich nicht eindeutig zuordnen lassen, bitte an <span data-cfg="kontaktLang"></span> melden.</p>
+      <p>Eine Einheit zählt, wenn Schüler*innen darin <b>mindestens eine KMK-Teilkompetenz gezielt bearbeiten</b>: Es gibt ein Lernziel, eine Aufgabe oder ein Ergebnis dazu. Dafür gibt es zwei gleichwertige Wege.</p>
+      <div class="ways">
+        <div class="way"><h3>Weg A: Gegenstand</h3>Die digitale Welt ist Thema des Unterrichts, auch ganz ohne Geräte.
+          <ul><li>Gesellschaft: Wie Empfehlungsalgorithmen Nachrichten sortieren (6.1)</li><li>K6.2 Digitale Spiele: Kostenfallen an erfundenen Spielen prüfen (4.3)</li></ul></div>
+        <div class="way"><h3>Weg B: Werkzeug</h3>Schüler*innen nutzen digitale Werkzeuge selbst, mit einem Zweck, der über das bloße Ersetzen von Papier hinausgeht.
+          <ul><li>Englisch: Erklärvideo planen, aufnehmen und nach Feedback überarbeiten (3.1)</li><li>NW: Messwerte in einer Tabellenkalkulation auswerten und das Diagramm prüfen (5.4)</li></ul></div>
+      </div>
+      <div class="no"><b>Zählt nicht</b>
+        <ul><li>Die Lehrkraft präsentiert am Display, Schüler*innen schauen zu.</li><li>Das Arbeitsblatt kommt als PDF statt als Kopie, die Aufgabe bleibt gleich.</li><li>Ein Video wird angeschaut, ohne Auftrag zur Analyse.</li><li>KI wird nur zur Unterrichtsvorbereitung der Lehrkraft genutzt.</li><li>Das Thema wird nur gestreift.</li></ul></div>
+      <p class="small">Die Fachbeispiele sind Beispiele zur Orientierung, keine Einträge der Fachschaften.</p>
+    </div>
+    <div>
+      <div class="chk" aria-live="polite">
+        <h3>Prüfhilfe für eine Einheit</h3>
+        <div class="q"><p>Ist die digitale Welt Thema der Einheit?<small>Weg A, z. B. Desinformation, Datenschutz, Algorithmen</small></p><div class="yn" data-q="a"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+        <div class="q"><p>Nutzen Schüler*innen selbst digitale Werkzeuge mit Mehrwert?<small>Weg B, z. B. recherchieren, produzieren, zusammenarbeiten, prüfen</small></p><div class="yn" data-q="b"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+        <div class="q"><p>Gibt es ein Lernziel, eine Aufgabe oder ein Ergebnis zu einer Teilkompetenz?<small>Nur gestreift reicht nicht</small></p><div class="yn" data-q="c"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+        <div class="q"><p>Bearbeitet die Einheit den KI-Aspekt dieser Zeile?<small>Maßstab: „KI-Bezug“ der Teilkompetenz in der Matrix</small></p><div class="yn" data-q="k"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+        <div class="res" id="res">Beantworten Sie die Fragen für eine konkrete Einheit.</div>
+        <button type="button" class="btn" id="resetq" style="margin-top:10px">Neue Einheit prüfen</button>
+      </div>
+      <div class="kirule"><b>Die Regel „KI:“</b> Bearbeitet die Einheit den KI-Aspekt der Zeile, wird der Eintrag mit „KI:“ markiert. Hier geschieht das über das Häkchen „KI-Aspekt bearbeitet“. Nicht ausreichend: KI wird nur erwähnt oder von der Lehrkraft zur Vorbereitung genutzt. Klasse 5 arbeitet laut Medienkonzept KI-frei.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mx{background:var(--sky)}.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:14px}.bar label{display:grid;gap:4px;font-weight:600;font-size:15px}.bar select,.bar input{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}#fach{min-width:15em}
+.jgs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;font-weight:600;font-size:15px}#jgbox{display:flex;flex-wrap:wrap;gap:6px}#jgbox label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);font-weight:600;cursor:pointer}#jgbox input{width:18px;height:18px;margin:0}
+.tally{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:15px}.tally b{font-size:22px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.store{font-size:14px;background:var(--warn);padding:8px 12px;border-radius:8px;margin:0 0 12px}
+.scroll{overflow-x:auto;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+table.m{border-collapse:separate;border-spacing:0;width:100%;min-width:960px}
+.m th,.m td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:left}
+.m thead th{background:var(--card);padding:10px 8px;font-size:15px;position:sticky;top:0;z-index:2}
+.m th.tk{position:sticky;left:0;z-index:1;background:var(--card);width:15em;padding:8px 10px;font-weight:600;font-size:15px}
+.m thead th.tk{z-index:3}
+.m tr.area th{background:var(--deep);color:var(--bg);font-size:15px;padding:6px 10px;position:static}
+.tk button{all:unset;cursor:pointer;display:block}.tk button:focus-visible{outline:3px solid var(--blue)}.tk .kitag{display:inline-block;font-size:12px;font-weight:800;color:var(--ki);border:1px solid var(--ki);border-radius:4px;padding:0 4px;margin-left:4px}.tk small{display:block;font-weight:400;color:var(--deep);font-size:13px}
+.m td{padding:0;background:var(--in);width:12%}.m td.nu{background:repeating-linear-gradient(135deg,var(--card) 0 8px,color-mix(in srgb,var(--line) 35%,var(--card)) 8px 10px)}.nu .cell{cursor:default;color:var(--mut)}.nut{display:flex;align-items:center;gap:6px;font-weight:400;font-size:12.5px;margin-top:4px;cursor:pointer;color:var(--mut)}.nut input{width:18px;height:18px;margin:0}
+.cell{all:unset;box-sizing:border-box;display:block;width:100%;min-height:64px;padding:6px 7px;cursor:pointer;font-size:13.5px;line-height:1.35}
+.cell:hover{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.cell .e{display:block;padding:3px 5px;border-radius:4px;margin-bottom:3px;background:var(--card);border:1px solid var(--line)}.cell .e.k{background:var(--kern);color:var(--kernink);border-color:transparent}.cell .e b{color:var(--ki)}.cell .add{color:var(--mut);font-size:13px}
+tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:18px}.det ul{margin:.2em 0;padding-left:1.1em;font-size:15px}.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lv div{background:var(--sky);border-radius:8px;padding:8px;font-size:14px}.lv b{display:block;font-size:13px;color:var(--deep)}
+@media(max-width:700px){.det .grid{grid-template-columns:1fr}.lv{grid-template-columns:1fr}}
+</style>
+<section class="band mx" id="matrix">
+  <div class="wrap">
+    <h2>Was Ihre Fachschaft schon macht</h2>
+    <div class="bar">
+      <label for="fach">Fachblatt<select id="fach"></select></label>
+      <label for="von">Jahrgangsteam<input id="von" placeholder="z. B. Jg. 7/8"></label>
+      <label for="stand">Stand<input id="stand" placeholder="MM/JJJJ" inputmode="numeric" style="width:8em"></label>
+    </div>
+    <div class="jgs" role="group" aria-labelledby="jgl"><span id="jgl">Unsere Jahrgänge:</span><span id="jgbox"></span></div>
+    <p class="store" id="storenote"><b>Achtung auf geteilten Geräten:</b> Einträge werden nur in diesem Browser zwischengespeichert, nicht auf einem Server. Auf Pool-iPads gehen sie beim Zurücksetzen verloren. Geben Sie deshalb am Ende der Sitzung unter Schritt 3 ab.</p>
+    <div class="tally" id="tally"></div>
+    <div class="legend"><span><i style="background:var(--in)"></i>Eingabezelle</span><span><i style="background:var(--kern)"></i>Kernmodul aus dem Medienkonzept (Vorschlag, änderbar)</span><span><b style="color:var(--ki)">KI:</b> KI-Aspekt bearbeitet</span><span>Kompetenzname antippen: Details und Niveaustufen</span><span>„nicht unterrichtet“: Fach gibt es in diesem Jahrgang nicht</span></div>
+    <div class="scroll"><table class="m" id="mt"></table></div>
+  </div>
+</section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(10,25,32,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.dlg.open{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:14px;max-width:620px;width:100%;max-height:min(88vh,860px);overflow:auto;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.box h3{margin-bottom:2px}.box .kb{font-size:14px;background:var(--sky);border-radius:8px;padding:8px 10px;margin:10px 0}
+.ent{border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;display:grid;gap:8px}.ent.k{background:var(--kern)}
+.ent label{display:grid;gap:3px;font-size:14px;font-weight:600}.ent input[type=text]{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.ck{display:flex!important;grid-template-columns:none;align-items:center;gap:8px;min-height:44px}.ck input{width:22px;height:22px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:30;max-width:92vw}.toast.on{display:flex}.toast button{background:none;border:1px solid var(--bg);color:var(--bg);border-radius:6px;min-height:36px;padding:4px 10px;cursor:pointer}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
+  <div class="box">
+    <h3 id="dlgt"></h3><div class="small" id="dlgs"></div>
+    <div class="kb" id="dlgk"></div>
+    <div id="ents"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="addent">+ Weitere Einheit</button><button type="button" class="btn pri" id="close">Fertig</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"><span id="tmsg"></span><button type="button" id="tundo">Rückgängig</button></div>
+
+<style>
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.exc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}.exc ol{margin:0;padding-left:1.2em;font-size:15px}.exc textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:8px;padding:8px;font-size:14px;background:var(--bg)}.msg{font-size:14px;font-weight:600;color:var(--deep);min-height:1.2em}
+@media(max-width:900px){.ex{grid-template-columns:1fr}}
+</style>
+<section class="band" id="export">
+  <div class="wrap">
+    <h2>Abgeben</h2>
+    <p>Jedes Jahrgangsteam gibt eine eigene Datei ab. <span data-cfg="termine"></span></p>
+    <div class="ex">
+      <div class="exc"><h3>1. CSV-Datei speichern</h3>
+        <p>Gespeichert werden das gewählte Fachblatt und die oben gewählten Jahrgänge. Dateiname: <b id="fnprev"></b></p>
+        <button type="button" class="btn pri" id="dl">CSV-Datei speichern</button><div class="msg" id="mc"></div>
+        <details id="fbbox"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Speichern klappt nicht?</summary>
+          <p class="small">Kopieren Sie den Text und schicken Sie ihn per Mail an <span data-cfg="kontaktMail"></span>, Betreff: der Dateiname von oben.</p>
+          <button type="button" class="btn" id="cpc">CSV als Text kopieren</button>
+          <textarea id="fbc" hidden aria-label="CSV zum manuellen Kopieren" readonly></textarea></details></div>
+      <div class="exc"><h3>2. Ablegen</h3>
+        <ol><li>Den Ordner <a data-cfg-href="ordnerUrl"><span data-cfg="ordnerName"></span></a> öffnen.</li><li>Die gespeicherte CSV-Datei hochladen.</li><li>Fertig. Die Zusammenführung in die Excel-Tabelle übernimmt die Koordination.</li></ol>
+        <p class="small">Bitte nichts direkt in die Excel-Tabelle eintragen. Sonst überschreiben sich die Jahrgangsteams gegenseitig.</p></div>
+      <div class="exc"><h3>Später weiterarbeiten</h3>
+        <p>Lädt eine hier gespeicherte CSV-Datei, auch auf einem anderen Gerät. <b>Der aktuelle Stand des betreffenden Fachblatts in diesem Browser wird dabei überschrieben.</b></p>
+        <label class="btn" for="file" style="display:grid;place-items:center">CSV-Datei auswählen</label><input type="file" id="file" accept=".csv,text/csv" hidden>
+        <details><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Oder CSV-Text einfügen</summary><textarea id="paste" aria-label="CSV-Text einfügen"></textarea><button type="button" class="btn" id="ldp">Text laden</button></details>
+        <div class="msg" id="ml"></div>
+        <button type="button" class="btn" id="clr">Fachblatt leeren</button></div>
+    </div>
+    <details style="margin-top:18px"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Für die Koordination: Fachblatt für die Excel kopieren</summary>
+      <p class="small">Kopiert alle sieben Jahrgänge des Fachblatts für den Bereich D6 bis J27. Nicht unterrichtete Jahrgänge kommen als „n. u.“ an.</p>
+      <button type="button" class="btn" id="cpx">Für Excel kopieren</button><div class="msg" id="mx"></div>
+      <textarea id="fbx" hidden aria-label="Text zum manuellen Kopieren" readonly></textarea></details>
+  </div>
+</section>
+
+
+<style>
+.foot{background:var(--deep);color:var(--bg);font-size:14px}.foot a{color:var(--bg)}.foot .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}.foot ul{margin:.3em 0;padding-left:1.1em}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div><b>Quellen und weiterführend</b>
+      <ul>
+        <li>KMK-Kompetenzrahmen „Bildung in der digitalen Welt“, Aktualisierung im Kontext KI (Beschluss 16.10.2026): <a href="https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2026/2026_10_16-KI-Kompetenzrahmen.pdf">PDF bei der KMK</a></li>
+        <li><a href="https://ingerfeldundlaube.github.io/LandkarteKMK-Rahmen/index.html">Landkarte zum KMK-Rahmen</a> (CC BY 4.0) und <a href="https://ingerfeldundlaube.github.io/KI-Kompetenzen/">Reflexionskarten</a> mit allen vier Perspektiven</li>
+        <li><a href="https://ailiteracyframework.org/">AI Literacy Framework (OECD/EU)</a></li>
+      </ul>
+      Kompetenzen sinngemäß zusammengefasst, nicht Wortlaut. Niveaustufen „Lernende“ gekürzt und sinngemäß nach den Reflexionskarten. Für Zitate und Beschlüsse bitte das Original verwenden.</div>
+    <div><span data-cfg="schule"></span><br>Rückfragen und verantwortlich für diese Seite: <span data-cfg="kontaktName"></span>, <span data-cfg="kontaktFunktion"></span><br><span data-cfg="kontaktMail"></span><br><br><b>Datenschutz:</b> Diese Seite speichert keine Eingaben auf einem Server. Einträge bleiben im Browser des genutzten Geräts, bis sie dort gelöscht werden. Die Seite liegt bei GitHub Pages; beim Aufruf verarbeitet GitHub technische Daten wie die IP-Adresse. Schriften und Skripte werden nicht von Dritten nachgeladen.<br><br>Stand <span data-cfg="stand"></span></div>
+  </div>
+</footer>
+
+<script>
+{
+const C=window.SCHULE||{};const D={tks:(window.KMK||{}).tks||[],faecher:C.faecher||[],kern:C.kern||{}};
+document.querySelectorAll('[data-cfg]').forEach(el=>{const k=el.dataset.cfg;const v=k==='kontaktLang'?`${C.kontaktName||''}, ${C.kontaktFunktion||''} (${C.kontaktMail||''})`:C[k];el.textContent=v||''});
+document.querySelectorAll('[data-cfg-href]').forEach(el=>{const v=C[el.dataset.cfgHref];if(v&&/^https:\/\//.test(v))el.href=v});
+if(C.titel)document.title=C.titel;
+const JG=['JG5','JG6','JG7','JG8','JG9','JG10','OS'];
+const AREAS={1:'Suchen, Verarbeiten und Aufbewahren',2:'Kommunizieren und Kooperieren',3:'Produzieren und Präsentieren',4:'Schützen und sicher agieren',5:'Problemlösen und Handeln',6:'Analysieren und Reflektieren'};
+const LV={'1.1':['erkunden Suchmöglichkeiten, unterscheiden klassische und KI-gestützte Suche','wählen Suchstrategien gezielt und suchen zielgerichtet','prüfen Suchumgebungen kritisch, begründen Quellenentscheidungen'],
+'1.2':['wissen, dass KI-Antworten fehlerhaft sein können, prüfen angegebene Quellen','prüfen Aussagen an verlässlichen Quellen, überarbeiten KI-Antworten nach fachlichen Kriterien','analysieren Bias und Unsicherheit, entscheiden über Übernahme oder Verzicht'],
+'1.3':['speichern Ergebnisse und Material geordnet','halten Prompts, Quellen und Versionen fest','führen ein nachvollziehbares Prozessportfolio'],
+'2.1':['nutzen KI als Formulierungshilfe, unterscheiden menschliche und KI-Kommunikation','passen Ton und Inhalt adressatengerecht an, präzisieren im Dialog','reflektieren Wirkung, Verantwortung und Grenzen KI-gestützter Kommunikation'],
+'2.2':['unterscheiden eigene Beiträge von KI-Anteilen','kennzeichnen KI-Hilfen, prüfen Daten, Rechte und Kontext vor dem Teilen','entscheiden begründet, was geteilt, angepasst oder nicht veröffentlicht wird'],
+'2.3':['sammeln und strukturieren Ideen in Gruppen, auch mit KI','klären, was von KI und was von der Gruppe stammt, überarbeiten gemeinsam','reflektieren Rollen, Verantwortung und Beitragstransparenz'],
+'2.4':['kennen Regeln für respektvolle digitale Kommunikation','erkennen verletzende oder manipulative Inhalte, formulieren fair und inklusiv','reflektieren Normen, Machtverhältnisse und Folgen automatisierter Kommunikation'],
+'2.5':['machen Informationen zu gesellschaftlichen Fragen verständlicher, auch mit KI','vergleichen KI-Positionen mit Quellen und eigener Einschätzung, formulieren begründete Beiträge','analysieren den Einfluss von KI auf Öffentlichkeit und Teilhabe'],
+'3.1':['nutzen digitale Werkzeuge und KI für erste Ideen oder Entwürfe','überarbeiten Vorschläge nach eigenen fachlichen Entscheidungen und Kriterien','entwickeln eigenständige Produkte, reflektieren kreative und ethische Entscheidungen'],
+'3.2':['nutzen vorhandene Inhalte als Ausgangspunkt, kennzeichnen Übernahmen','wählen Inhalte gezielt aus, integrieren sie und begründen die Überarbeitung','reflektieren Auswahl und Integration als eigene gestalterische Leistung'],
+'3.3':['wissen, dass personenbezogene Daten und fremde Werke geschützt sind','geben Quellen an, kennzeichnen KI-Hilfen, prüfen Rechte vor Veröffentlichung','wenden rechtliche und ethische Kriterien in komplexen Produktionen an'],
+'4.1':['wissen, dass digitale Dienste und KI viele Daten verarbeiten','wenden Sicherheitsregeln an, erkennen Risiken bei Eingaben und Diensten','treffen begründete Schutzentscheidungen'],
+'4.2':['erkennen personenbezogene Daten an einfachen Beispielen','geben keine personenbezogenen Daten ein, entfernen sie aus Beispielen','erkennen Datenschutzrisiken auch bei harmlos wirkenden Diensten'],
+'4.3':['nehmen wahr, dass digitale Medien und KI entlasten und überfordern können','achten auf Pausen, Konzentration und eigenes Denken','entwickeln Strategien für eine gesunde, selbstwirksame Nutzung'],
+'4.4':['wissen, dass digitale Dienste, besonders KI, Ressourcen verbrauchen','wägen Nutzen, Aufwand und ökologische Folgen ab','analysieren ökologische, soziale und ökonomische Folgen'],
+'5.1':['erkennen einfache technische Probleme oder unpassende Antworten','probieren Lösungen aus, analysieren Fehlerquellen, wählen Alternativen','entwickeln verlässliche Strategien, wenn Systeme an Grenzen stoßen'],
+'5.2':['probieren einfache digitale Hilfen für klar begrenzte Aufgaben aus','begründen die Werkzeugwahl nach Ziel, Qualität, Aufwand und Risiko','entwickeln flexible Werkzeugstrategien für komplexe Aufgaben'],
+'5.3':['lassen sich Erklärungen oder Übungsaufgaben geben','erkennen eigene Lücken und planen nächste Lernschritte','reflektieren Lernfortschritt, Qualität der Hilfe und eigene Verantwortung'],
+'5.4':['nutzen digitale Werkzeuge, um Aufgaben besser zu verstehen','entwickeln, vergleichen und prüfen Lösungswege','planen den Werkzeugeinsatz bewusst und übertragen ihr Vorgehen'],
+'5.5':['erkennen, dass digitale Systeme nach Mustern und Regeln arbeiten','beschreiben Abläufe als Schrittfolgen oder Wenn-dann-Regeln','analysieren algorithmische Entscheidungen, Trainingsdaten und Folgen'],
+'6.1':['erkennen Merkmale digitaler Medien und Medienlogiken','prüfen Informationsqualität, Quellen und algorithmische Sichtbarkeit','analysieren Medienlogiken und ihre Wirkung auf Meinungsbildung und Demokratie'],
+'6.2':['benennen Chancen und Risiken digitaler Medien und KI im Alltag','beschreiben, wie KI Lernen, Kommunikation oder Arbeit verändert','analysieren gesellschaftlichen Wandel und entwickeln begründete Haltungen']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasKI=tk=>!/^kein ausdrücklicher/.test(tk.ki);
+const short=l=>l.replace(/^im Fach /,'').replace(/^in /,'').replace(/^an Projekttagen, in der Kompaktwoche o\. Ä\./,'Projekttage, Kompaktwoche').replace(/^Klassenlehrer\*innen-Stunden \(Sek I\) und im Seminarkurs \(OS\)/,'KL-Stunden Sek I, Seminarkurs OS');
+const KEY=(C.id||'schule')+'-kmk-2026-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+let canStore=true;try{localStorage.setItem(KEY+'t','1');localStorage.removeItem(KEY+'t')}catch(e){canStore=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function seed(f){const c={};const k=D.kern[f]||{};for(const key in k){c[key]=k[key].split('\n').map(x=>{const ki=/^KI:\s*/.test(x);return{t:x.replace(/^KI:\s*/,''),m:'',ki,kern:true}})}return{von:'',stand:'',cells:c,nu:{}}}
+function fd(f){if(!S.f)S.f={};if(!S.f[f])S.f[f]=seed(f);if(!S.f[f].nu)S.f[f].nu={};return S.f[f]}
+const $=id=>document.getElementById(id);
+const sel=$('fach');sel.innerHTML=D.faecher.map(f=>`<option value="${esc(f.id)}">${esc(f.id)}: ${esc(short(f.label))}</option>`).join('');
+let cur=S.cur&&D.faecher.some(f=>f.id===S.cur)?S.cur:D.faecher[0].id;sel.value=cur;
+if(!canStore)$('storenote').innerHTML='<b>Zwischenspeichern ist in diesem Browser nicht möglich.</b> Sichern Sie Ihre Einträge vor dem Schließen unter Schritt 3, sonst gehen sie verloren.';
+let open=null;
+const vis=()=>{const F=fd(cur);return F.show&&F.show.length?JG.filter(j=>F.show.includes(j)):JG};
+function jgbox(){const v=vis();$('jgbox').innerHTML=JG.map(j=>`<label><input type="checkbox" data-show="${j}" ${v.includes(j)?'checked':''}>${j.replace('JG','Jg. ')}</label>`).join('')}
+$('jgbox').addEventListener('change',ev=>{const j=ev.target.dataset.show;if(!j)return;const F=fd(cur);let s=vis().slice();if(ev.target.checked){if(!s.includes(j))s.push(j)}else s=s.filter(x=>x!==j);if(!s.length){ev.target.checked=true;return}F.show=JG.filter(x=>s.includes(x));save();render()});
+const fmt=e=>(e.ki?'KI: ':'')+e.t+(e.m?', '+e.m:'');
+function render(){
+  const F=fd(cur);$('von').value=F.von;$('stand').value=F.stand;jgbox();const V=vis();$('fnprev').textContent=fname();
+  let h='<thead><tr><th class="tk">Teilkompetenz</th>'+V.map(j=>`<th>${j.replace('JG','Jg. ')}<label class="nut"><input type="checkbox" data-nu="${j}" ${F.nu[j]?'checked':''}> nicht unterrichtet</label></th>`).join('')+'</tr></thead><tbody>';
+  let area=0,filled=0,kic=0;
+  D.tks.forEach(tk=>{const a=+tk.id[0];
+    if(a!==area){area=a;h+=`<tr class="area"><th colspan="${V.length+1}">${a} ${esc(AREAS[a])}</th></tr>`}
+    h+=`<tr><th class="tk" scope="row"><button type="button" data-tk="${tk.id}" aria-expanded="${open===tk.id}">${tk.id} ${esc(tk.t)}${hasKI(tk)?'<span class="kitag">KI</span>':''}<small>${open===tk.id?'Details schließen':'Details'}</small></button></th>`;
+    V.forEach(j=>{if(F.nu[j]){h+=`<td class="nu"><span class="cell" aria-label="${esc(tk.id+', '+j)}: nicht unterrichtet">n. u.</span></td>`;return}const es=F.cells[tk.id+'|'+j]||[];if(es.length)filled++;if(es.some(e=>e.ki))kic++;
+      h+=`<td><button type="button" class="cell" data-c="${tk.id}|${j}" aria-label="${esc(tk.id+' '+tk.t+', '+j)}">${es.length?es.map(e=>`<span class="e${e.kern?' k':''}">${e.ki?'<b>KI:</b> ':''}${esc(e.t)}${e.m?', '+esc(e.m):''}</span>`).join(''):'<span class="add">+ eintragen</span>'}</button></td>`});
+    h+='</tr>';
+    if(open===tk.id){const lv=LV[tk.id];
+      h+=`<tr class="det"><td colspan="${V.length+1}"><div class="grid"><div><b>Unterkompetenzen (sinngemäß)</b><ul>${tk.u.map(u=>`<li>${u[0]} ${esc(u[1])}${u[2]?' <span class="kitag" style="font-size:11px;color:var(--ki);border:1px solid var(--ki);border-radius:4px;padding:0 3px">KI</span>':''}</li>`).join('')}</ul><p style="margin:.4em 0 0;font-size:15px"><b>KI-Bezug, Maßstab für „KI:“:</b> ${esc(tk.ki)}</p></div><div><b>Lernende: Niveaustufen</b><div class="lv"><div><b>grundlegend</b>${esc(lv[0])}</div><div><b>fortgeschritten</b>${esc(lv[1])}</div><div><b>vertieft</b>${esc(lv[2])}</div></div><p class="small" style="margin:.5em 0 0">Lesehilfe, wird nicht abgefragt. Weitere Perspektiven in den Reflexionskarten.</p></div></div></td></tr>`}
+  });
+  $('mt').innerHTML=h+'</tbody>';
+  $('tally').innerHTML=`<span><b>${filled}</b> von ${22*V.filter(j=>!F.nu[j]).length} Zellen gefüllt</span><span><b>${kic}</b> Zellen mit „KI:“</span><span class="small" style="align-self:center">Eine Zelle zählt einmal, egal wie viele Einheiten darin stehen.</span>`;
+}
+$('mt').addEventListener('change',ev=>{const j=ev.target.dataset&&ev.target.dataset.nu;if(!j)return;const F=fd(cur);
+  if(ev.target.checked){const has=D.tks.some(tk=>(F.cells[tk.id+'|'+j]||[]).length);
+    if(has){ev.target.checked=false;toast('In dieser Spalte stehen noch Einheiten. Bitte erst löschen, dann „nicht unterrichtet“ setzen.');return}
+    F.nu[j]=true}else delete F.nu[j];save();render();document.querySelector(`[data-nu="${j}"]`)?.focus()});
+$('mt').addEventListener('click',ev=>{if(ev.target.closest('.nut'))return;const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.tk){open=open===b.dataset.tk?null:b.dataset.tk;render();document.querySelector(`[data-tk="${b.dataset.tk}"]`)?.focus();return}
+  if(b.dataset.c)edit(b.dataset.c)});
+let ec=null,lastFocus=null;
+function edit(c){ec=c;lastFocus=document.activeElement;const [id,j]=c.split('|');const tk=D.tks.find(t=>t.id===id);
+  $('dlgt').textContent=tk.id+' '+tk.t;$('dlgs').textContent=cur+' · '+j.replace('JG','Jahrgang ').replace('OS','Oberstufe');
+  $('dlgk').innerHTML='<b>KI-Bezug:</b> '+esc(tk.ki)+(j==='JG5'?'<br><b>Hinweis:</b> Klasse 5 arbeitet laut Medienkonzept KI-frei.':'');
+  const F=fd(cur);if(!F.cells[c]||!F.cells[c].length)F.cells[c]=[{t:'',m:'',ki:false,kern:false}];
+  drawE();$('dlg').classList.add('open');setTimeout(()=>$('ents').querySelector('input')?.focus(),30)}
+function drawE(){const F=fd(cur);const tk=D.tks.find(t=>t.id===ec.split('|')[0]);const ki=hasKI(tk);
+  $('ents').innerHTML=F.cells[ec].map((e,i)=>`<div class="ent${e.kern?' k':''}" data-i="${i}">${e.kern?'<div class="small" style="color:var(--kernink)">Kernmodul aus dem Medienkonzept (Vorschlag). Änderbar oder löschbar, wenn die Fachkonferenz anders zuordnet.</div>':''}
+  <label>Thema der Einheit<input type="text" id="t${i}" data-f="t" value="${esc(e.t)}" placeholder="z. B. Sachtext-Recherche"></label>
+  <label>Material oder Tool (optional)<input type="text" id="m${i}" data-f="m" value="${esc(e.m)}" placeholder="z. B. IServ-Office, Arbeitsblatt"></label>
+  <div class="row"><label class="ck"><input type="checkbox" data-f="ki" ${e.ki?'checked':''} ${ki?'':'disabled'}> KI-Aspekt bearbeitet${ki?'':' <span class="small">(diese Zeile hat keinen KI-Bezug)</span>'}</label><button type="button" class="btn" data-del="${i}">Löschen</button></div></div>`).join('')}
+$('ents').addEventListener('input',ev=>{const el=ev.target;const i=+el.closest('.ent').dataset.i;const e=fd(cur).cells[ec][i];if(el.dataset.f==='ki')e.ki=el.checked;else e[el.dataset.f]=el.value;save()});
+$('ents').addEventListener('change',ev=>{if(ev.target.dataset.f==='ki'){const i=+ev.target.closest('.ent').dataset.i;fd(cur).cells[ec][i].ki=ev.target.checked;save()}});
+let undo=null,tt=0;
+function toast(msg,fn){$('tmsg').textContent=msg;undo=fn;$('tundo').style.display=fn?'':'none';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),6000)}
+$('tundo').onclick=()=>{if(undo){undo();undo=null}$('toast').classList.remove('on')};
+$('ents').addEventListener('click',ev=>{const d=ev.target.dataset.del;if(d===undefined)return;const arr=fd(cur).cells[ec];const [rm]=arr.splice(+d,1);const c=ec,f=cur;save();drawE();render();
+  toast('Einheit gelöscht.',()=>{fd(f).cells[c]=fd(f).cells[c]||[];fd(f).cells[c].splice(+d,0,rm);save();if(ec===c)drawE();render()})});
+$('addent').onclick=()=>{fd(cur).cells[ec].push({t:'',m:'',ki:false,kern:false});drawE();const ins=$('ents').querySelectorAll('input[data-f=t]');ins[ins.length-1].focus()};
+function closeD(){if(!ec)return;const F=fd(cur);F.cells[ec]=(F.cells[ec]||[]).filter(e=>e.t.trim()||e.m.trim()).map(e=>({...e,t:e.t.trim(),m:e.m.trim()}));if(!F.cells[ec].length)delete F.cells[ec];save();$('dlg').classList.remove('open');ec=null;render();lastFocus&&document.querySelector(`[data-c="${lastFocus.dataset?.c}"]`)?.focus()}
+$('close').onclick=closeD;$('dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')closeD()});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeD()});
+sel.onchange=()=>{cur=sel.value;S.cur=cur;open=null;save();render()};
+$('von').oninput=e=>{fd(cur).von=e.target.value;save();$('fnprev').textContent=fname()};$('stand').oninput=e=>{fd(cur).stand=e.target.value;save()};
+/* Prüfhilfe */
+const A={};
+document.querySelectorAll('.yn').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;A[g.dataset.q]=b.dataset.v==='1';g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));judge()}));
+function judge(){const r=$('res');r.className='res';
+  if(A.a===undefined||A.b===undefined||A.c===undefined){r.textContent='Beantworten Sie die ersten drei Fragen für eine konkrete Einheit.';return}
+  if(!A.a&&!A.b){r.classList.add('not');r.textContent='Zählt nicht: Weder ist die digitale Welt Thema, noch nutzen Schüler*innen selbst Werkzeuge mit Mehrwert.';return}
+  if(!A.c){r.classList.add('not');r.textContent='Zählt nicht: Die Teilkompetenz wird nur gestreift. Mit eigener Aufgabe oder eigenem Ergebnis dazu würde die Einheit zählen.';return}
+  const w=A.a&&A.b?'Weg A und B':A.a?'Weg A (Gegenstand)':'Weg B (Werkzeug)';r.classList.add('ok');
+  r.textContent='Zählt, über '+w+'. '+(A.k===undefined?'Klären Sie noch den KI-Aspekt.':A.k?'Eintrag mit Häkchen „KI-Aspekt bearbeitet“.':'Eintrag ohne „KI:“.')}
+$('resetq').onclick=()=>{for(const k in A)delete A[k];document.querySelectorAll('.yn button').forEach(b=>b.setAttribute('aria-pressed','false'));judge()};
+/* Export */
+const q=s=>/[\t\n"]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+function tsv(){const F=fd(cur);return D.tks.map(tk=>JG.map(j=>F.nu[j]?'n. u.':q((F.cells[tk.id+'|'+j]||[]).map(fmt).join('\n'))).join('\t')).join('\r\n')}
+const cq=s=>/[;\n"]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':String(s);
+function csv(){const F=fd(cur);const L=['fachblatt;teilkompetenz;jahrgang;ki;thema;material;kernmodul'];
+  L.push(['#meta',cq(cur),cq(vis().join(' ')),0,cq(F.von),cq(F.stand),0].join(';'));
+  const V=vis();V.forEach(j=>{if(F.nu[j])L.push([cq(cur),'#nu',j,0,'','',0].join(';'))});
+  for(const key in F.cells){const [id,j]=key.split('|');if(!V.includes(j)||F.nu[j])continue;F.cells[key].forEach(e=>L.push([cq(cur),id,j,e.ki?1:0,cq(e.t),cq(e.m),e.kern?1:0].join(';')))}
+  return '﻿'+L.join('\r\n')}
+async function copy(txt,msg,fb,ok){try{await navigator.clipboard.writeText(txt);$(msg).textContent=ok||'Kopiert. Jetzt in der Excel ab D6 einfügen.';$(fb).hidden=true}catch(e){$(fb).hidden=false;$(fb).value=txt;$(fb).focus();$(fb).select();$(msg).textContent='Kopieren wurde blockiert. Text unten ist markiert: bitte manuell kopieren.'}}
+$('cpx').onclick=()=>copy(tsv(),'mx','fbx');
+$('cpc').onclick=()=>copy(csv().slice(1),'mc','fbc','Kopiert. Jetzt in eine IServ-Mail einfügen.');
+let dls=null;
+function fname(){const F=fd(cur);const tm=(F.von||vis().map(j=>j.replace('JG','Jg')).join('-')).replace(/[^\wäöüÄÖÜß-]+/g,'-').replace(/^-+|-+$/g,'');return cur.replace(/[^\wäöüÄÖÜß-]+/g,'-')+'_'+tm+'.csv'}
+$('dl').onclick=async()=>{const name=fname();
+  if(!dls){try{const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('mc').textContent='Gespeichert: '+name+' (im Download-Ordner bzw. in der Dateien-App)'}catch(e){$('mc').textContent='Speichern nicht möglich. Bitte den Weg unter „Speichern klappt nicht?“ nutzen.';$('fbbox').open=true}return}
+  try{await dls.save({filename:name,data:csv()});$('mc').textContent='Gespeichert: '+name}catch(e){$('mc').textContent=e&&e.code==='declined'?'Speichern abgebrochen.':'Speichern nicht möglich. Bitte den Weg unter „Speichern klappt nicht?“ nutzen.';if(!(e&&e.code==='declined'))$('fbbox').open=true}};
+(async()=>{try{dls=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dls=null}})();
+function parse(t){t=t.replace(/^﻿/,'');const rows=[];let r=[],f='',i=0,qq=false;
+  for(;i<t.length;i++){const c=t[i];if(qq){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else qq=false}else f+=c}
+    else if(c==='"')qq=true;else if(c===';'){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.length>1)}
+let pend=null;
+function load(t){let rows;try{rows=parse(t)}catch(e){rows=[]}
+  if(!rows.length||rows[0][0]!=='fachblatt'){$('ml').textContent='Das ist keine hier gesicherte CSV-Datei.';return}
+  const meta=rows.find(r=>r[0]==='#meta');const f=meta?meta[1]:rows[1]&&rows[1][0];
+  if(!D.faecher.some(x=>x.id===f)){$('ml').textContent='Unbekanntes Fachblatt in der Datei.';return}
+  pend={f,rows,meta};$('ml').innerHTML='Fachblatt <b>'+esc(f)+'</b> wird überschrieben. <button type="button" class="btn pri" id="okl">Laden bestätigen</button> <button type="button" class="btn" id="nol">Abbrechen</button>';
+  $('okl').onclick=()=>{const old=S.f&&S.f[f]?JSON.parse(JSON.stringify(S.f[f])):null;const N={von:pend.meta?pend.meta[4]:'',stand:pend.meta?pend.meta[5]:'',cells:{},nu:{},show:pend.meta&&pend.meta[2]?pend.meta[2].split(' ').filter(j=>JG.includes(j)):[]};
+    pend.rows.slice(1).forEach(r=>{if(r[1]==='#nu'&&JG.includes(r[2])){N.nu[r[2]]=true;return}if(r[0]==='#meta'||!r[4])return;if(!D.tks.some(t=>t.id===r[1])||!JG.includes(r[2]))return;(N.cells[r[1]+'|'+r[2]]=N.cells[r[1]+'|'+r[2]]||[]).push({t:r[4],m:r[5]||'',ki:r[3]==='1',kern:r[6]==='1'})});
+    S.f[f]=N;cur=f;sel.value=f;S.cur=f;save();render();$('ml').textContent='Geladen: '+f+'.';pend=null;
+    toast('Zwischenstand geladen.',()=>{if(old)S.f[f]=old;else delete S.f[f];save();render()})};
+  $('nol').onclick=()=>{pend=null;$('ml').textContent=''}}
+$('file').onchange=ev=>{const fl=ev.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>load(String(rd.result));rd.readAsText(fl,'utf-8');ev.target.value=''};
+$('ldp').onclick=()=>load($('paste').value);
+$('clr').onclick=()=>{$('ml').innerHTML='Alle Einträge von <b>'+esc(cur)+'</b> löschen? Die Kernmodule werden wiederhergestellt. <button type="button" class="btn pri" id="okc">Leeren</button> <button type="button" class="btn" id="noc">Abbrechen</button>';
+  $('okc').onclick=()=>{const old=JSON.parse(JSON.stringify(fd(cur))),f=cur;S.f[cur]=seed(cur);save();render();$('ml').textContent='';toast('Fachblatt geleert.',()=>{S.f[f]=old;save();render()})};$('noc').onclick=()=>{$('ml').textContent=''}};
+render();judge();
+}
+</script>
+</body>
+</html>
