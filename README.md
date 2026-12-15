@@ -17,11 +17,19 @@ Für eine andere Schule genügt es, `daten/schule.js` anzupassen.
 
 ## Abgabeformat (CSV, Semikolon, UTF-8)
 
-`fachblatt;teilkompetenz;jahrgang;ki;thema;material;kernmodul`
+`fachblatt;teilkompetenz;jahrgang;ki;thema;material;kernmodul;beschreibung`
 
 - Zeile `#meta`: Fachblatt, gewählte Jahrgänge, Jahrgangsteam, Stand
 - Zeilen mit `#nu`: Jahrgang wird im Fach nicht unterrichtet
-- `ki` = 1, wenn der KI-Aspekt der Teilkompetenz bearbeitet wurde (Eintrag „KI:“)
+- Teilkompetenz `1.1` bis `6.2`: vom Team bestätigte Zuordnung
+- Teilkompetenz `B1` bis `B6`: nur der Bereich ist gewählt, die Koordination ordnet anhand der Beschreibung zu
+- `ki` = 1, wenn das Team angegeben hat, dass es auch um KI geht (bei Teilkompetenzen nur, wenn diese einen KI-Bezug hat)
+- `beschreibung`: der Pflichtsatz „Was tun die Schüler*innen dabei?“
+
+## Eintragen
+
+1. Einheit: Thema, Jahrgang, Material, zwei Prüffragen (Weg A Gegenstand, Weg B Werkzeug).
+2. Was passiert: Bereich(e) antippen, einen Satz schreiben, KI ja/nein. Die Seite schlägt anhand von Stichworten passende Teilkompetenzen vor (`kw` in `daten/kmk-rahmen.js`); Antippen bestätigt.
 
 ## Veröffentlichung
 

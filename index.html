@@ -126,6 +126,7 @@ tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-
     <div class="tally" id="tally"></div>
     <div class="legend"><span><i style="background:var(--in)"></i>Eingabezelle</span><span><i style="background:var(--kern)"></i>Kernmodul aus dem Medienkonzept (Vorschlag, änderbar)</span><span><b style="color:var(--ki)">KI:</b> KI-Aspekt bearbeitet</span><span>Kompetenzname antippen: Details und Niveaustufen</span><span>„nicht unterrichtet“: Fach gibt es in diesem Jahrgang nicht</span></div>
     <div class="scroll"><table class="m" id="mt"></table></div>
+    <div id="bul" hidden style="margin-top:14px;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px"><b>Zur Zuordnung durch die Koordination</b><ul id="bulx" style="margin:.4em 0 0;padding-left:1.1em;font-size:15px"></ul></div>
   </div>
 </section>
 
@@ -150,6 +151,11 @@ tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-
 .ub{max-width:760px}.uf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:10px 0}.uf label{display:grid;gap:3px;font-size:14px;font-weight:600}.uf input,.uf select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);width:100%}
 .uq{border:1.5px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0;display:grid;gap:8px}.uq .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:0;border:0}.uq p{margin:0;font-size:15px}
 .uwarn{font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px;background:var(--warn)}
+.steps3{list-style:none;display:flex;gap:6px;margin:12px 0 6px;padding:0;counter-reset:s}.steps3 li{flex:1;counter-increment:s;padding:6px 8px;border-radius:8px;background:var(--sky);color:var(--mut);font-size:14px;font-weight:600}.steps3 li::before{content:counter(s) '. '}.steps3 li.cur{background:var(--deep);color:var(--bg)}.steps3 li.done{color:var(--deep)}.sq{margin:8px 0 10px;font-size:15px}.wl{display:grid;gap:4px;font-weight:600;font-size:15px;margin:14px 0 6px}.wl textarea{min-height:64px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-weight:400}.ck2{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.ck2 input{width:20px;height:20px}
+.sg{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--sky)}.sg p{margin:0 0 6px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.chips button{min-height:40px;padding:6px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}.chips button.sug{border-color:var(--deep);border-style:dashed}.chips button[aria-pressed=true]{background:var(--deep);color:var(--bg);border-style:solid;border-color:var(--deep)}.chips button small{opacity:.75;margin-left:4px}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bgrid button{text-align:left;min-height:64px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;line-height:1.35}.bgrid button b{display:block;font-size:13px;color:var(--deep);margin-bottom:2px}.bgrid button[aria-pressed=true]{border-color:var(--deep);background:var(--sky);box-shadow:inset 0 0 0 1px var(--deep)}
+.un{border:1.5px dashed var(--line)!important}.un.on{border-style:solid!important}.uwas{width:100%;min-height:64px;margin:4px 0 0 32px;max-width:calc(100% - 32px);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+@media(max-width:600px){.bgrid{grid-template-columns:1fr}}
 .ua{font-weight:800;color:var(--deep);margin:12px 0 4px;font-size:15px}.ut{display:grid;gap:4px}
 .ut label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px}.ut label.on{border-color:var(--deep);background:var(--sky)}.ut input{width:20px;height:20px;margin:2px 0 0}.ut small{display:block;color:var(--mut);font-size:13px}
 .uki{display:flex!important;grid-template-columns:none!important;gap:8px;margin:2px 0 6px 32px;font-size:14px!important;border:0!important;background:none!important;padding:2px 0!important}
@@ -159,19 +165,30 @@ tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-
 <div class="dlg" id="udlg" role="dialog" aria-modal="true" aria-labelledby="ut">
   <div class="box ub">
     <h3 id="ut">Einheit eintragen</h3><div class="small" id="us"></div>
-    <div class="uf"><label for="uth">Thema der Einheit<input id="uth" placeholder="z. B. Short Story, Leseverstehen"></label><label for="ujg">Jahrgang<select id="ujg"></select></label><label for="umat" style="grid-column:1/-1">Material oder Tool (optional)<input id="umat" placeholder="z. B. IServ-Office, Arbeitsblatt"></label></div>
-    <div class="uq"><b style="font-size:15px">Zählt die Einheit?</b>
-      <div class="q"><p>Ist die digitale Welt Thema der Einheit? <span class="small">(Weg A, auch ohne Geräte)</span></p><div class="yn" data-uq="a"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
-      <div class="q"><p>Nutzen die Schüler*innen selbst digitale Werkzeuge mit Mehrwert? <span class="small">(Weg B)</span></p><div class="yn" data-uq="b"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
-      <div class="uwarn" id="uw" hidden>Zählt nicht: Weder ist die digitale Welt Thema, noch nutzen Schüler*innen selbst Werkzeuge mit Mehrwert. Präsentation der Lehrkraft oder PDF statt Kopie reichen nicht.</div>
+    <ol class="steps3" aria-label="Fortschritt"><li data-s="1">Einheit</li><li data-s="2">Was passiert?</li></ol>
+    <div id="st1">
+      <div class="uf"><label for="uth">Thema der Einheit<input id="uth" placeholder="z. B. Short Story, Leseverstehen"></label><label for="ujg">Jahrgang<select id="ujg"></select></label><label for="umat" style="grid-column:1/-1">Material oder Tool (optional)<input id="umat" placeholder="z. B. IServ-Office, Arbeitsblatt"></label></div>
+      <div class="uq"><b style="font-size:15px">Zählt die Einheit?</b>
+        <div class="q"><p>Ist die digitale Welt Thema der Einheit? <span class="small">(Weg A, auch ohne Geräte)</span></p><div class="yn" data-uq="a"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+        <div class="q"><p>Nutzen die Schüler*innen selbst digitale Werkzeuge mit Mehrwert? <span class="small">(Weg B)</span></p><div class="yn" data-uq="b"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+        <div class="uwarn" id="uw" hidden>Zählt nicht: Weder ist die digitale Welt Thema, noch nutzen Schüler*innen selbst Werkzeuge mit Mehrwert. Präsentation der Lehrkraft oder PDF statt Kopie reichen nicht.</div>
+      </div>
     </div>
-    <div id="ulist"><p style="margin:6px 0 0;font-size:15px"><b>Welche Kompetenzen werden gezielt bearbeitet?</b> Nur ankreuzen, wozu es ein Lernziel, eine Aufgabe oder ein Ergebnis gibt. Meist sind es eine bis drei.</p><div id="utk"></div></div>
-    <div class="ufoot"><span class="small" id="ucount">Noch keine Kompetenz gewählt</span><span style="display:flex;gap:8px"><button type="button" class="btn" id="ucancel">Abbrechen</button><button type="button" class="btn pri" id="usave" disabled>Eintragen</button></span></div>
+    <div id="st2" hidden>
+      <p class="sq"><b>Worum geht es in „<span id="uth2"></span>“?</b> Einen oder zwei Bereiche antippen.</p>
+      <div class="bgrid" id="ubq"></div>
+      <label class="wl" for="uwas">Was tun die Schüler*innen dabei? <span class="small">(ein Satz, Pflicht)</span>
+        <textarea id="uwas" rows="2" placeholder="z. B. Sie prüfen mit einer Checkliste, ob Online-Quellen zur Kurzgeschichte verlässlich sind."></textarea></label>
+      <label class="ck2"><input type="checkbox" id="ukich"> Geht es dabei auch um KI? <span class="small" id="ukinote"></span></label>
+      <div id="usug"></div>
+    </div>
+    <div class="ufoot"><span class="small" id="ucount"></span><span style="display:flex;gap:8px"><button type="button" class="btn" id="ucancel">Abbrechen</button><button type="button" class="btn" id="uback" hidden>Zurück</button><button type="button" class="btn pri" id="unext">Weiter</button><button type="button" class="btn pri" id="usave" hidden disabled>Eintragen</button></span></div>
   </div>
 </div>
 <div class="toast" id="toast"><span id="tmsg"></span><button type="button" id="tundo">Rückgängig</button></div>
 
 <style>
+.use{font-size:14px;background:none;border:0;color:var(--deep);text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
 .sum{margin:0;padding:10px 12px;border-radius:8px;background:var(--sky);font-size:15px}.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.exc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}.exc ol{margin:0;padding-left:1.2em;font-size:15px}.exc textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:8px;padding:8px;font-size:14px;background:var(--bg)}.msg{font-size:14px;font-weight:600;color:var(--deep);min-height:1.2em}
 @media(max-width:900px){.ex{grid-template-columns:1fr}}
 </style>
@@ -285,7 +302,8 @@ function render(){
   });
   $('mt').innerHTML=h+'</tbody>';
   {const units=new Set(),cells=new Set();let kc=0;V.filter(j=>!F.nu[j]).forEach(j=>D.tks.forEach(tk=>{const es=(F.cells[tk.id+'|'+j]||[]).filter(e=>!e.kern);if(es.length){cells.add(tk.id+j);if(es.some(e=>e.ki))kc++}es.forEach(e=>units.add(j+'|'+e.t.toLowerCase()))}));
-   $('sum').textContent=units.size?`Ihr Team gibt ${units.size} Einheit${units.size>1?'en':''} in ${cells.size} Zelle${cells.size>1?'n':''} ab, davon ${kc} mit „KI:“. Vorbefüllte Kernmodule sind nicht mitgezählt.`:'Noch keine eigenen Einheiten eingetragen. Vorbefüllte Kernmodule sind nicht mitgezählt.'}
+   (fd(cur).bu||[]).filter(b=>V.includes(b.j)&&!F.nu[b.j]).forEach(b=>units.add(b.j+'|'+b.t.toLowerCase()));const nb=(F.bu||[]).filter(b=>V.includes(b.j)&&!F.nu[b.j]).length;bulist();
+   $('sum').textContent=units.size?`Ihr Team gibt ${units.size} Einheit${units.size>1?'en':''} in ${cells.size} Zelle${cells.size>1?'n':''} ab, davon ${kc} mit „KI:“${nb?`, dazu ${nb}× zur Zuordnung`:''}. Vorbefüllte Kernmodule sind nicht mitgezählt.`:'Noch keine eigenen Einheiten eingetragen. Vorbefüllte Kernmodule sind nicht mitgezählt.'}
   $('tally').innerHTML=`<span><b>${filled}</b> von ${22*V.filter(j=>!F.nu[j]).length} Zellen gefüllt</span><span><b>${kic}</b> Zellen mit „KI:“</span><span class="small" style="align-self:center">Eine Zelle zählt einmal, egal wie viele Einheiten darin stehen.</span>`;
 }
 $('mt').addEventListener('change',ev=>{const j=ev.target.dataset&&ev.target.dataset.nu;if(!j)return;const F=fd(cur);
@@ -332,10 +350,11 @@ $('resetq').onclick=()=>{for(const k in A)delete A[k];document.querySelectorAll(
 const q=s=>/[\t\n"]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 function tsv(){const F=fd(cur);return D.tks.map(tk=>JG.map(j=>F.nu[j]?'n. u.':q((F.cells[tk.id+'|'+j]||[]).map(fmt).join('\n'))).join('\t')).join('\r\n')}
 const cq=s=>/[;\n"]/.test(s)?'"'+String(s).replace(/"/g,'""')+'"':String(s);
-function csv(){const F=fd(cur);const L=['fachblatt;teilkompetenz;jahrgang;ki;thema;material;kernmodul'];
+function csv(){const F=fd(cur);const L=['fachblatt;teilkompetenz;jahrgang;ki;thema;material;kernmodul;beschreibung'];
   L.push(['#meta',cq(cur),cq(vis().join(' ')),0,cq(F.von),cq(F.stand),0].join(';'));
   const V=vis();V.forEach(j=>{if(F.nu[j])L.push([cq(cur),'#nu',j,0,'','',0].join(';'))});
-  for(const key in F.cells){const [id,j]=key.split('|');if(!V.includes(j)||F.nu[j])continue;F.cells[key].forEach(e=>L.push([cq(cur),id,j,e.ki?1:0,cq(e.t),cq(e.m),e.kern?1:0].join(';')))}
+  for(const key in F.cells){const [id,j]=key.split('|');if(!V.includes(j)||F.nu[j])continue;F.cells[key].forEach(e=>L.push([cq(cur),id,j,e.ki?1:0,cq(e.t),cq(e.m),e.kern?1:0,cq(e.w||'')].join(';')))}
+  (F.bu||[]).forEach(b=>{if(V.includes(b.j)&&!F.nu[b.j])L.push([cq(cur),'B'+b.a,b.j,b.ki?1:0,cq(b.t),cq(b.m),0,cq(b.was)].join(';'))});
   return '﻿'+L.join('\r\n')}
 async function copy(txt,msg,fb,ok){try{await navigator.clipboard.writeText(txt);$(msg).textContent=ok||'Kopiert. Jetzt in der Excel ab D6 einfügen.';$(fb).hidden=true}catch(e){$(fb).hidden=false;$(fb).value=txt;$(fb).focus();$(fb).select();$(msg).textContent='Kopieren wurde blockiert. Text unten ist markiert: bitte manuell kopieren.'}}
 $('cpx').onclick=()=>copy(tsv(),'mx','fbx');
@@ -357,7 +376,7 @@ function load(t){let rows;try{rows=parse(t)}catch(e){rows=[]}
   if(!D.faecher.some(x=>x.id===f)){$('ml').textContent='Unbekanntes Fachblatt in der Datei.';return}
   pend={f,rows,meta};$('ml').innerHTML='Fachblatt <b>'+esc(f)+'</b> wird überschrieben. <button type="button" class="btn pri" id="okl">Laden bestätigen</button> <button type="button" class="btn" id="nol">Abbrechen</button>';
   $('okl').onclick=()=>{const old=S.f&&S.f[f]?JSON.parse(JSON.stringify(S.f[f])):null;const N={von:pend.meta?pend.meta[4]:'',stand:pend.meta?pend.meta[5]:'',cells:{},nu:{},show:pend.meta&&pend.meta[2]?pend.meta[2].split(' ').filter(j=>JG.includes(j)):[]};
-    pend.rows.slice(1).forEach(r=>{if(r[1]==='#nu'&&JG.includes(r[2])){N.nu[r[2]]=true;return}if(r[0]==='#meta'||!r[4])return;if(!D.tks.some(t=>t.id===r[1])||!JG.includes(r[2]))return;(N.cells[r[1]+'|'+r[2]]=N.cells[r[1]+'|'+r[2]]||[]).push({t:r[4],m:r[5]||'',ki:r[3]==='1',kern:r[6]==='1'})});
+    N.bu=[];pend.rows.slice(1).forEach(r=>{if(r[1]==='#nu'&&JG.includes(r[2])){N.nu[r[2]]=true;return}if(/^B[1-6]$/.test(r[1])&&JG.includes(r[2])&&r[4]){N.bu.push({a:r[1][1],j:r[2],t:r[4],m:r[5]||'',was:r[7]||'',ki:r[3]==='1'});return}if(r[0]==='#meta'||!r[4])return;if(!D.tks.some(t=>t.id===r[1])||!JG.includes(r[2]))return;(N.cells[r[1]+'|'+r[2]]=N.cells[r[1]+'|'+r[2]]||[]).push({t:r[4],m:r[5]||'',ki:r[3]==='1',kern:r[6]==='1',w:r[7]||''})});
     S.f[f]=N;cur=f;sel.value=f;S.cur=f;save();render();$('ml').textContent='Geladen: '+f+'.';pend=null;
     toast('Zwischenstand geladen.',()=>{if(old)S.f[f]=old;else delete S.f[f];save();render()})};
   $('nol').onclick=()=>{pend=null;$('ml').textContent=''}}
@@ -365,34 +384,48 @@ $('file').onchange=ev=>{const fl=ev.target.files[0];if(!fl)return;const rd=new F
 $('ldp').onclick=()=>load($('paste').value);
 $('clr').onclick=()=>{$('ml').innerHTML='Alle Einträge von <b>'+esc(cur)+'</b> löschen? Die Kernmodule werden wiederhergestellt. <button type="button" class="btn pri" id="okc">Leeren</button> <button type="button" class="btn" id="noc">Abbrechen</button>';
   $('okc').onclick=()=>{const old=JSON.parse(JSON.stringify(fd(cur))),f=cur;S.f[cur]=seed(cur);save();render();$('ml').textContent='';toast('Fachblatt geleert.',()=>{S.f[f]=old;save();render()})};$('noc').onclick=()=>{$('ml').textContent=''}};
-/* Einheit eintragen */
-const UA={};let usel={};
+/* Einheit eintragen: Einheit, dann Bereich + Satz + bestätigte Vorschläge */
+const BQ=(window.KMK||{}).bq||{};const UA={};let uare=new Set(),uok=new Set(),ust=1;
+function ustep(n){ust=n;[1,2].forEach(i=>{$('st'+i).hidden=i!==n;const li=document.querySelector(`.steps3 [data-s="${i}"]`);li.className=i===n?'cur':i<n?'done':''});
+  $('uback').hidden=n===1;$('unext').hidden=n===2;$('usave').hidden=n!==2;$('uth2').textContent=$('uth').value.trim();
+  const j5=$('ujg').value==='JG5';$('ukich').disabled=j5;if(j5)$('ukich').checked=false;$('ukinote').textContent=j5?'(Klasse 5 arbeitet KI-frei)':'';
+  document.querySelector('#udlg .box').scrollTop=0;ucheck();setTimeout(()=>{const f=n===1?$('uth'):$('ubq').querySelector('button');f&&f.focus()},30)}
 function uopen(){const F=fd(cur);const V=vis().filter(j=>!F.nu[j]);if(!V.length){toast('Bitte zuerst mindestens einen unterrichteten Jahrgang wählen.');return}
   lastFocus=document.activeElement;$('us').textContent=cur+(F.von?' · '+F.von:'');
   $('ujg').innerHTML=V.map(j=>`<option value="${j}">${j.replace('JG','Jahrgang ').replace('OS','Oberstufe')}</option>`).join('');
-  $('uth').value='';$('umat').value='';usel={};for(const k in UA)delete UA[k];
-  document.querySelectorAll('#udlg .yn button').forEach(b=>b.setAttribute('aria-pressed','false'));udraw();$('udlg').classList.add('open');setTimeout(()=>$('uth').focus(),30)}
-function udraw(){const j=$('ujg').value;let a=0,h='';
-  D.tks.forEach(tk=>{const ar=+tk.id[0];if(ar!==a){a=ar;h+=`<div class="ua">${a} ${esc(AREAS[a])}</div><div class="ut">`}
-    const on=!!usel[tk.id];const ki=hasKI(tk);
-    h+=`<label class="${on?'on':''}"><input type="checkbox" data-ut="${tk.id}" ${on?'checked':''}><span>${esc(tk.q||tk.t)}<small>${tk.id} ${esc(tk.t)}</small></span></label>`;
-    if(on&&ki)h+=`<label class="uki"><input type="checkbox" data-uki="${tk.id}" ${usel[tk.id].ki?'checked':''} ${j==='JG5'?'disabled':''}> KI-Aspekt bearbeitet${j==='JG5'?' (Klasse 5 arbeitet KI-frei)':''}</label>`;
-    const nxt=D.tks[D.tks.indexOf(tk)+1];if(!nxt||+nxt.id[0]!==a)h+='</div>'});
-  $('utk').innerHTML=h;ucheck()}
-function ucheck(){const n=Object.keys(usel).length;const no=UA.a===false&&UA.b===false;$('uw').hidden=!no;
-  $('ucount').textContent=n?`${n} Kompetenz${n>1?'en':''} gewählt`+(n>3?': Wirklich alle gezielt bearbeitet?':''):'Noch keine Kompetenz gewählt';
-  $('usave').disabled=no||!n||!$('uth').value.trim()}
+  $('uth').value='';$('umat').value='';$('uwas').value='';$('ukich').checked=false;uare=new Set();uok=new Set();for(const k in UA)delete UA[k];
+  document.querySelectorAll('#udlg .yn button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('ubq').innerHTML=Object.keys(AREAS).map(a=>`<button type="button" data-ua="${a}" aria-pressed="false"><b>${a} ${esc(AREAS[a])}</b>${esc(BQ[a]||'')}</button>`).join('');
+  usug();$('udlg').classList.add('open');ustep(1)}
+function score(tk,txt){return (tk.kw||[]).reduce((s,w)=>s+(txt.includes(w)?1:0),0)}
+function usug(){const txt=($('uth').value+' '+$('uwas').value).toLowerCase();let h='';
+  [...uare].sort().forEach(a=>{const tks=D.tks.filter(tk=>tk.id[0]===a);const sc=tks.map(tk=>[tk,score(tk,txt)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>x[0].id);
+    h+=`<div class="sg"><p><b>${a} ${esc(AREAS[a])}:</b> ${sc.length?'Passt einer der Vorschläge? Antippen bestätigt.':'Antippen, was passt.'} Wenn nichts passt oder Sie unsicher sind: nichts antippen, die Koordination ordnet anhand Ihres Satzes zu.</p><div class="chips">${tks.map(tk=>`<button type="button" data-ok="${tk.id}" aria-pressed="${uok.has(tk.id)}" class="${sc.includes(tk.id)?'sug':''}">${esc(tk.k||tk.t)}<small>${tk.id}${sc.includes(tk.id)?' · Vorschlag':''}</small></button>`).join('')}</div></div>`});
+  $('usug').innerHTML=h;ucheck()}
+function ucheck(){const no=UA.a===false&&UA.b===false;$('uw').hidden=!no;const th=!!$('uth').value.trim();const was=!!$('uwas').value.trim();let s='';
+  if(ust===1){s=!th?'Bitte ein Thema eingeben':no?'Diese Einheit zählt nicht':'';$('unext').disabled=!th||no}
+  else{s=!uare.size?'Bitte einen Bereich antippen':!was?'Bitte kurz beschreiben, was die Schüler*innen tun':uok.size?`${uok.size} Kompetenz${uok.size>1?'en':''} bestätigt`:'Wird von der Koordination zugeordnet'}
+  $('ucount').textContent=s;$('usave').disabled=no||!th||!uare.size||!was}
+$('unext').onclick=()=>ustep(2);$('uback').onclick=()=>ustep(1);
 document.querySelectorAll('#udlg .yn').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;UA[g.dataset.uq]=b.dataset.v==='1';g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));ucheck()}));
-$('utk').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.ut){if(t.checked)usel[t.dataset.ut]={ki:false};else delete usel[t.dataset.ut];const y=window.scrollY;udraw();$('utk').querySelector(`[data-ut="${t.dataset.ut}"]`)?.focus()}
-  else if(t.dataset.uki){usel[t.dataset.uki].ki=t.checked}});
-$('uth').addEventListener('input',ucheck);$('ujg').addEventListener('change',()=>{if($('ujg').value==='JG5')for(const k in usel)usel[k].ki=false;udraw()});
+$('ubq').addEventListener('click',ev=>{const b=ev.target.closest('button[data-ua]');if(!b)return;const a=b.dataset.ua;
+  if(uare.has(a)){uare.delete(a);[...uok].forEach(id=>{if(id[0]===a)uok.delete(id)})}else uare.add(a);b.setAttribute('aria-pressed',uare.has(a));usug()});
+$('usug').addEventListener('click',ev=>{const b=ev.target.closest('button[data-ok]');if(!b)return;const id=b.dataset.ok;uok.has(id)?uok.delete(id):uok.add(id);b.setAttribute('aria-pressed',uok.has(id));ucheck()});
+let sugT=0;$('uwas').addEventListener('input',()=>{ucheck();clearTimeout(sugT);sugT=setTimeout(usug,250)});
+$('uth').addEventListener('input',ucheck);$('ujg').addEventListener('change',ucheck);
 function uclose(){$('udlg').classList.remove('open');lastFocus&&lastFocus.focus&&lastFocus.focus()}
 $('ucancel').onclick=uclose;$('udlg').addEventListener('click',ev=>{if(ev.target.id==='udlg')uclose()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('udlg').classList.contains('open'))uclose()});
-$('usave').onclick=()=>{const F=fd(cur),j=$('ujg').value,th=$('uth').value.trim(),m=$('umat').value.trim();const ids=Object.keys(usel);
-  const before=JSON.parse(JSON.stringify(F.cells));
-  ids.forEach(id=>{const c=id+'|'+j;(F.cells[c]=F.cells[c]||[]).push({t:th,m,ki:!!usel[id].ki&&j!=='JG5',kern:false})});
-  save();uclose();render();toast(`„${th}“ in ${ids.length} Zelle${ids.length>1?'n':''} eingetragen.`,()=>{F.cells=before;save();render()})};
+$('usave').onclick=()=>{const F=fd(cur),j=$('ujg').value,th=$('uth').value.trim(),m=$('umat').value.trim(),was=$('uwas').value.trim(),ki=$('ukich').checked&&j!=='JG5';
+  const before=JSON.parse(JSON.stringify({c:F.cells,b:F.bu||[]}));F.bu=F.bu||[];let nc=0,nb=0;
+  [...uare].sort().forEach(a=>{const ids=[...uok].filter(id=>id[0]===a);
+    if(ids.length)ids.forEach(id=>{const tk=D.tks.find(x=>x.id===id);const c=id+'|'+j;(F.cells[c]=F.cells[c]||[]).push({t:th,m,ki:ki&&hasKI(tk),kern:false,w:was});nc++});
+    else{F.bu.push({a,j,t:th,m,was,ki});nb++}});
+  save();uclose();render();toast(`„${th}“ eingetragen: `+[nc?`${nc} Zelle${nc>1?'n':''}`:'',nb?`${nb}× zur Zuordnung`:''].filter(Boolean).join(' und ')+'.',()=>{F.cells=before.c;F.bu=before.b;save();render()})};
+/* Liste zur Zuordnung */
+function bulist(){const F=fd(cur),V=vis(),L=(F.bu||[]).map((b,i)=>({...b,i})).filter(b=>V.includes(b.j)&&!F.nu[b.j]);
+  $('bul').hidden=!L.length;$('bulx').innerHTML=L.map(b=>`<li><b>${esc(b.t)}</b> · ${b.j.replace('JG','Jg. ')} · Bereich ${b.a} ${esc(AREAS[b.a])}<br><span class="small">${esc(b.was)}</span> <button type="button" class="use" data-bdel="${b.i}">Löschen</button></li>`).join('')}
+$('bulx').addEventListener('click',ev=>{const i=ev.target.dataset.bdel;if(i===undefined)return;const F=fd(cur);const [rm]=F.bu.splice(+i,1);save();render();toast('Eintrag gelöscht.',()=>{F.bu.splice(+i,0,rm);save();render()})});
 $('newu').onclick=uopen;
 render();judge();
 }

@@ -27,7 +27,16 @@ window.KMK={
      false
     ]
    ],
-   "q": "Suchen die Schüler*innen gezielt nach Informationen und planen ihre Suche?"
+   "q": "Suchen die Schüler*innen gezielt nach Informationen und planen ihre Suche?",
+   "k": "Informationen suchen",
+   "kw": [
+    "recherch",
+    "such",
+    "google",
+    "internet",
+    "informationen find",
+    "nachschlag"
+   ]
   },
   {
    "id": "1.2",
@@ -45,7 +54,20 @@ window.KMK={
      false
     ]
    ],
-   "q": "Prüfen die Schüler*innen, ob Informationen oder KI-Antworten stimmen?"
+   "q": "Prüfen die Schüler*innen, ob Informationen oder KI-Antworten stimmen?",
+   "k": "Informationen prüfen",
+   "kw": [
+    "prüf",
+    "fakt",
+    "fake",
+    "glaubwürd",
+    "bewert",
+    "falschinfo",
+    "desinfo",
+    "check",
+    "vertrauenswürd",
+    "echt oder"
+   ]
   },
   {
    "id": "1.3",
@@ -68,7 +90,19 @@ window.KMK={
      false
     ]
    ],
-   "q": "Ordnen und sichern die Schüler*innen Ergebnisse, Quellen und Zwischenstände nachvollziehbar?"
+   "q": "Ordnen und sichern die Schüler*innen Ergebnisse, Quellen und Zwischenstände nachvollziehbar?",
+   "k": "Ergebnisse ordnen und sichern",
+   "kw": [
+    "speicher",
+    "ordner",
+    "ablage",
+    "ablegen",
+    "portfolio",
+    "dokumentier",
+    "version",
+    "datei",
+    "sicher"
+   ]
   },
   {
    "id": "2.1",
@@ -86,7 +120,17 @@ window.KMK={
      true
     ]
    ],
-   "q": "Kommunizieren die Schüler*innen digital, passend zu Zweck und Empfänger*innen?"
+   "q": "Kommunizieren die Schüler*innen digital, passend zu Zweck und Empfänger*innen?",
+   "k": "Digital kommunizieren",
+   "kw": [
+    "mail",
+    "chat",
+    "nachricht",
+    "kommunizier",
+    "messenger",
+    "anschreib",
+    "videokonferenz"
+   ]
   },
   {
    "id": "2.2",
@@ -104,7 +148,16 @@ window.KMK={
      true
     ]
    ],
-   "q": "Teilen die Schüler*innen Inhalte verantwortungsvoll und geben Quellen und Hilfen an?"
+   "q": "Teilen die Schüler*innen Inhalte verantwortungsvoll und geben Quellen und Hilfen an?",
+   "k": "Inhalte teilen und kennzeichnen",
+   "kw": [
+    "teilen",
+    "veröffentlich",
+    "kennzeichn",
+    "posten",
+    "hochlad",
+    "ki-vermerk"
+   ]
   },
   {
    "id": "2.3",
@@ -122,7 +175,19 @@ window.KMK={
      false
     ]
    ],
-   "q": "Arbeiten die Schüler*innen digital zusammen, etwa in einem gemeinsamen Dokument?"
+   "q": "Arbeiten die Schüler*innen digital zusammen, etwa in einem gemeinsamen Dokument?",
+   "k": "Digital zusammenarbeiten",
+   "kw": [
+    "zusammen",
+    "gemeinsam",
+    "gruppe",
+    "kooper",
+    "geteilt",
+    "kollabor",
+    "taskcards",
+    "padlet",
+    "team"
+   ]
   },
   {
    "id": "2.4",
@@ -150,7 +215,18 @@ window.KMK={
      false
     ]
    ],
-   "q": "Geht es um respektvollen und fairen Umgang im Netz?"
+   "q": "Geht es um respektvollen und fairen Umgang im Netz?",
+   "k": "Respektvoller Umgang im Netz",
+   "kw": [
+    "respekt",
+    "mobbing",
+    "netiquette",
+    "hass",
+    "hate",
+    "kommentar",
+    "umgang",
+    "regeln im netz"
+   ]
   },
   {
    "id": "2.5",
@@ -173,7 +249,17 @@ window.KMK={
      false
     ]
    ],
-   "q": "Nutzen die Schüler*innen digitale Angebote, um sich zu informieren oder mitzureden?"
+   "q": "Nutzen die Schüler*innen digitale Angebote, um sich zu informieren oder mitzureden?",
+   "k": "Digital mitreden und beteiligen",
+   "kw": [
+    "beteilig",
+    "petition",
+    "demokrat",
+    "wahl",
+    "öffentlich",
+    "politi",
+    "mitbestimm"
+   ]
   },
   {
    "id": "3.1",
@@ -196,7 +282,29 @@ window.KMK={
      true
     ]
    ],
-   "q": "Erstellen die Schüler*innen selbst ein digitales Produkt und überarbeiten es?"
+   "q": "Erstellen die Schüler*innen selbst ein digitales Produkt und überarbeiten es?",
+   "k": "Digitales Produkt erstellen",
+   "kw": [
+    "video",
+    "präsent",
+    "podcast",
+    "film",
+    "produzier",
+    "erstell",
+    "gestalt",
+    "foto",
+    "audio",
+    "aufnehm",
+    "aufnahm",
+    "stop-motion",
+    "trickfilm",
+    "e-book",
+    "ebook",
+    "website",
+    "plakat",
+    "collage",
+    "comic"
+   ]
   },
   {
    "id": "3.2",
@@ -214,7 +322,18 @@ window.KMK={
      true
     ]
    ],
-   "q": "Bauen die Schüler*innen vorhandene Inhalte begründet in ein eigenes Produkt ein?"
+   "q": "Bauen die Schüler*innen vorhandene Inhalte begründet in ein eigenes Produkt ein?",
+   "k": "Inhalte weiterverarbeiten",
+   "kw": [
+    "remix",
+    "bearbeit",
+    "einbind",
+    "übernehm",
+    "zitier",
+    "integrier",
+    "schnitt",
+    "umgestalt"
+   ]
   },
   {
    "id": "3.3",
@@ -242,7 +361,18 @@ window.KMK={
      true
     ]
    ],
-   "q": "Geht es um Urheberrecht, Bildrechte oder Lizenzen?"
+   "q": "Geht es um Urheberrecht, Bildrechte oder Lizenzen?",
+   "k": "Rechte beachten",
+   "kw": [
+    "urheber",
+    "lizenz",
+    "bildrecht",
+    "recht",
+    "copyright",
+    "creative commons",
+    "quellenangab",
+    "erlaubt"
+   ]
   },
   {
    "id": "4.1",
@@ -260,7 +390,18 @@ window.KMK={
      true
     ]
    ],
-   "q": "Lernen die Schüler*innen, sich und ihre Geräte vor Risiken zu schützen?"
+   "q": "Lernen die Schüler*innen, sich und ihre Geräte vor Risiken zu schützen?",
+   "k": "Sicher agieren",
+   "kw": [
+    "passwort",
+    "phishing",
+    "virus",
+    "betrug",
+    "schutz",
+    "sicherheit",
+    "abzocke",
+    "kostenfalle"
+   ]
   },
   {
    "id": "4.2",
@@ -288,7 +429,17 @@ window.KMK={
      false
     ]
    ],
-   "q": "Geht es um persönliche Daten und Privatsphäre?"
+   "q": "Geht es um persönliche Daten und Privatsphäre?",
+   "k": "Daten schützen",
+   "kw": [
+    "datenschutz",
+    "daten",
+    "privat",
+    "persönlich",
+    "tracking",
+    "cookie",
+    "anonym"
+   ]
   },
   {
    "id": "4.3",
@@ -316,7 +467,18 @@ window.KMK={
      true
     ]
    ],
-   "q": "Geht es um Gesundheit, Wohlbefinden oder Bildschirmzeit?"
+   "q": "Geht es um Gesundheit, Wohlbefinden oder Bildschirmzeit?",
+   "k": "Gesundheit und Wohlbefinden",
+   "kw": [
+    "gesund",
+    "bildschirmzeit",
+    "sucht",
+    "wohlbefind",
+    "stress",
+    "schlaf",
+    "achtsam",
+    "handyzeit"
+   ]
   },
   {
    "id": "4.4",
@@ -329,7 +491,18 @@ window.KMK={
      false
     ]
    ],
-   "q": "Geht es um Umweltfolgen digitaler Technik?"
+   "q": "Geht es um Umweltfolgen digitaler Technik?",
+   "k": "Umwelt und Ressourcen",
+   "kw": [
+    "umwelt",
+    "nachhalt",
+    "energie",
+    "strom",
+    "ressourc",
+    "elektroschrott",
+    "klima",
+    "co2"
+   ]
   },
   {
    "id": "5.1",
@@ -352,7 +525,16 @@ window.KMK={
      false
     ]
    ],
-   "q": "Lösen die Schüler*innen technische Probleme selbst?"
+   "q": "Lösen die Schüler*innen technische Probleme selbst?",
+   "k": "Technische Probleme lösen",
+   "kw": [
+    "problem",
+    "fehler",
+    "technik",
+    "störung",
+    "beheb",
+    "reparier"
+   ]
   },
   {
    "id": "5.2",
@@ -380,7 +562,16 @@ window.KMK={
      false
     ]
    ],
-   "q": "Wählen die Schüler*innen selbst ein passendes digitales Werkzeug für eine Aufgabe?"
+   "q": "Wählen die Schüler*innen selbst ein passendes digitales Werkzeug für eine Aufgabe?",
+   "k": "Passendes Werkzeug wählen",
+   "kw": [
+    "werkzeug",
+    "tool",
+    "auswähl",
+    "auswahl",
+    "welche app",
+    "vergleich"
+   ]
   },
   {
    "id": "5.3",
@@ -403,7 +594,18 @@ window.KMK={
      true
     ]
    ],
-   "q": "Nutzen die Schüler*innen digitale Hilfen, um ihr eigenes Lernen zu steuern?"
+   "q": "Nutzen die Schüler*innen digitale Hilfen, um ihr eigenes Lernen zu steuern?",
+   "k": "Mit digitalen Hilfen lernen",
+   "kw": [
+    "lern",
+    "üb",
+    "feedback",
+    "vokabel",
+    "quiz",
+    "lernapp",
+    "selbstkontroll",
+    "wiederhol"
+   ]
   },
   {
    "id": "5.4",
@@ -421,7 +623,20 @@ window.KMK={
      false
     ]
    ],
-   "q": "Lösen die Schüler*innen Fachaufgaben mit digitalen Werkzeugen?"
+   "q": "Lösen die Schüler*innen Fachaufgaben mit digitalen Werkzeugen?",
+   "k": "Fachaufgaben digital lösen",
+   "kw": [
+    "tabellenkalk",
+    "excel",
+    "geogebra",
+    "rechn",
+    "messwert",
+    "diagramm",
+    "simulation",
+    "auswert",
+    "berechn",
+    "modell"
+   ]
   },
   {
    "id": "5.5",
@@ -444,7 +659,21 @@ window.KMK={
      false
     ]
    ],
-   "q": "Geht es darum, wie Algorithmen, Programme oder KI-Systeme funktionieren?"
+   "q": "Geht es darum, wie Algorithmen, Programme oder KI-Systeme funktionieren?",
+   "k": "Algorithmen verstehen",
+   "kw": [
+    "algorithm",
+    "programm",
+    "code",
+    "scratch",
+    "robot",
+    "calliope",
+    "logik",
+    "wenn-dann",
+    "sortier",
+    "ki funktion",
+    "wie ki"
+   ]
   },
   {
    "id": "6.1",
@@ -467,7 +696,21 @@ window.KMK={
      true
     ]
    ],
-   "q": "Untersuchen die Schüler*innen, wie Medien wirken und Inhalte auswählen?"
+   "q": "Untersuchen die Schüler*innen, wie Medien wirken und Inhalte auswählen?",
+   "k": "Medien analysieren",
+   "kw": [
+    "medien",
+    "werbung",
+    "nachricht",
+    "influencer",
+    "social media",
+    "filterblase",
+    "manipul",
+    "wirkung",
+    "tiktok",
+    "instagram",
+    "youtube"
+   ]
   },
   {
    "id": "6.2",
@@ -500,7 +743,26 @@ window.KMK={
      false
     ]
    ],
-   "q": "Geht es darum, wie Digitalisierung und KI Alltag, Arbeit und Gesellschaft verändern?"
+   "q": "Geht es darum, wie Digitalisierung und KI Alltag, Arbeit und Gesellschaft verändern?",
+   "k": "Digitalen Wandel reflektieren",
+   "kw": [
+    "gesellschaft",
+    "zukunft",
+    "beruf",
+    "arbeitswelt",
+    "wandel",
+    "deepfake",
+    "ethik",
+    "verändert"
+   ]
   }
- ]
+ ],
+ "bq": {
+  "1": "Suchen, prüfen oder ordnen die Schüler*innen Informationen?",
+  "2": "Kommunizieren oder arbeiten die Schüler*innen digital zusammen?",
+  "3": "Erstellen oder gestalten die Schüler*innen selbst digitale Produkte?",
+  "4": "Geht es um Sicherheit, Daten, Gesundheit oder Umwelt?",
+  "5": "Lösen die Schüler*innen Probleme oder Aufgaben mit digitalen Werkzeugen?",
+  "6": "Untersuchen die Schüler*innen, wie Medien und Digitalisierung wirken?"
+ }
 };
