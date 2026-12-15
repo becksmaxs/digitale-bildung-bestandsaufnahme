@@ -26,7 +26,8 @@ window.KMK={
      "Passende Quellen finden und sinnvoll zusammenführen",
      false
     ]
-   ]
+   ],
+   "q": "Suchen die Schüler*innen gezielt nach Informationen und planen ihre Suche?"
   },
   {
    "id": "1.2",
@@ -43,7 +44,8 @@ window.KMK={
      "Quellen im Abgleich mit Primärquellen prüfen und bewerten",
      false
     ]
-   ]
+   ],
+   "q": "Prüfen die Schüler*innen, ob Informationen oder KI-Antworten stimmen?"
   },
   {
    "id": "1.3",
@@ -65,7 +67,8 @@ window.KMK={
      "Versionsverwaltung nutzen, Arbeitsschritte dokumentieren, Publikationen aktuell halten",
      false
     ]
-   ]
+   ],
+   "q": "Ordnen und sichern die Schüler*innen Ergebnisse, Quellen und Zwischenstände nachvollziehbar?"
   },
   {
    "id": "2.1",
@@ -82,7 +85,8 @@ window.KMK={
      "Passende Kommunikationswege wählen; Chancen und Grenzen KI-gestützter Interaktion abwägen",
      true
     ]
-   ]
+   ],
+   "q": "Kommunizieren die Schüler*innen digital, passend zu Zweck und Empfänger*innen?"
   },
   {
    "id": "2.2",
@@ -99,7 +103,8 @@ window.KMK={
      "Quellen angeben; KI-generierte oder -überarbeitete Beiträge transparent kennzeichnen",
      true
     ]
-   ]
+   ],
+   "q": "Teilen die Schüler*innen Inhalte verantwortungsvoll und geben Quellen und Hilfen an?"
   },
   {
    "id": "2.3",
@@ -116,7 +121,8 @@ window.KMK={
      "Digitale Anwendungen zum gemeinsamen Erstellen von Dokumenten einsetzen",
      false
     ]
-   ]
+   ],
+   "q": "Arbeiten die Schüler*innen digital zusammen, etwa in einem gemeinsamen Dokument?"
   },
   {
    "id": "2.4",
@@ -143,7 +149,8 @@ window.KMK={
      "Kulturelle Vielfalt in digitalen Umgebungen berücksichtigen",
      false
     ]
-   ]
+   ],
+   "q": "Geht es um respektvollen und fairen Umgang im Netz?"
   },
   {
    "id": "2.5",
@@ -165,7 +172,8 @@ window.KMK={
      "Als selbstbestimmte Bürger*innen aktiv an der Gesellschaft teilhaben",
      false
     ]
-   ]
+   ],
+   "q": "Nutzen die Schüler*innen digitale Angebote, um sich zu informieren oder mitzureden?"
   },
   {
    "id": "3.1",
@@ -187,7 +195,8 @@ window.KMK={
      "Eigene KI-Assistenten entwickeln oder weiterentwickeln",
      true
     ]
-   ]
+   ],
+   "q": "Erstellen die Schüler*innen selbst ein digitales Produkt und überarbeiten es?"
   },
   {
    "id": "3.2",
@@ -204,7 +213,8 @@ window.KMK={
      "KI-unterstützte Ergebnisse prüfen, anpassen und begründet in eigene Produkte einbinden",
      true
     ]
-   ]
+   ],
+   "q": "Bauen die Schüler*innen vorhandene Inhalte begründet in ein eigenes Produkt ein?"
   },
   {
    "id": "3.3",
@@ -231,7 +241,8 @@ window.KMK={
      "Grundlagen KI-spezifischer Regulierung, etwa der EU-KI-Verordnung, kennen und beachten",
      true
     ]
-   ]
+   ],
+   "q": "Geht es um Urheberrecht, Bildrechte oder Lizenzen?"
   },
   {
    "id": "4.1",
@@ -248,7 +259,8 @@ window.KMK={
      "Schutzstrategien entwickeln, auch für KI-Anwendungen und automatisierte Entscheidungen",
      true
     ]
-   ]
+   ],
+   "q": "Lernen die Schüler*innen, sich und ihre Geräte vor Risiken zu schützen?"
   },
   {
    "id": "4.2",
@@ -275,7 +287,8 @@ window.KMK={
      "Jugend- und Verbraucherschutzmaßnahmen berücksichtigen",
      false
     ]
-   ]
+   ],
+   "q": "Geht es um persönliche Daten und Privatsphäre?"
   },
   {
    "id": "4.3",
@@ -302,7 +315,8 @@ window.KMK={
      "Menschliche Kommunikation und Mensch-Maschine-Kommunikation auch emotional unterscheiden",
      true
     ]
-   ]
+   ],
+   "q": "Geht es um Gesundheit, Wohlbefinden oder Bildschirmzeit?"
   },
   {
    "id": "4.4",
@@ -314,7 +328,8 @@ window.KMK={
      "Umweltauswirkungen digitaler Technologien berücksichtigen",
      false
     ]
-   ]
+   ],
+   "q": "Geht es um Umweltfolgen digitaler Technik?"
   },
   {
    "id": "5.1",
@@ -336,7 +351,8 @@ window.KMK={
      "Bedarfe ermitteln und Lösungen bzw. Lösungsstrategien entwickeln",
      false
     ]
-   ]
+   ],
+   "q": "Lösen die Schüler*innen technische Probleme selbst?"
   },
   {
    "id": "5.2",
@@ -363,7 +379,8 @@ window.KMK={
      "Digitale Umgebungen für den persönlichen Gebrauch anpassen",
      false
     ]
-   ]
+   ],
+   "q": "Wählen die Schüler*innen selbst ein passendes digitales Werkzeug für eine Aufgabe?"
   },
   {
    "id": "5.3",
@@ -385,7 +402,8 @@ window.KMK={
      "Assistive KI-Funktionen gezielt für Lern- und Arbeitsprozesse nutzen",
      true
     ]
-   ]
+   ],
+   "q": "Nutzen die Schüler*innen digitale Hilfen, um ihr eigenes Lernen zu steuern?"
   },
   {
    "id": "5.4",
@@ -402,7 +420,8 @@ window.KMK={
      "Ein persönliches System vernetzter digitaler Ressourcen organisieren",
      false
     ]
-   ]
+   ],
+   "q": "Lösen die Schüler*innen Fachaufgaben mit digitalen Werkzeugen?"
   },
   {
    "id": "5.5",
@@ -424,7 +443,8 @@ window.KMK={
      "Strukturierte algorithmische Abfolge zur Problemlösung planen und anwenden",
      false
     ]
-   ]
+   ],
+   "q": "Geht es darum, wie Algorithmen, Programme oder KI-Systeme funktionieren?"
   },
   {
    "id": "6.1",
@@ -446,7 +466,8 @@ window.KMK={
      "Wirkungen algorithmisch geprägter Informationsumgebungen analysieren und konstruktiv damit umgehen",
      true
     ]
-   ]
+   ],
+   "q": "Untersuchen die Schüler*innen, wie Medien wirken und Inhalte auswählen?"
   },
   {
    "id": "6.2",
@@ -478,7 +499,8 @@ window.KMK={
      "Potenziale der Digitalisierung für soziale Integration und Teilhabe reflektieren",
      false
     ]
-   ]
+   ],
+   "q": "Geht es darum, wie Digitalisierung und KI Alltag, Arbeit und Gesellschaft verändern?"
   }
  ]
 };

@@ -1,6 +1,6 @@
 # Digitale Bildung im Unterricht: Bestandsaufnahme nach dem KMK-Kompetenzrahmen 2026
 
-Eine einzelne Webseite, auf der Fachschaften und Jahrgangsteams eintragen, in welchen Unterrichtseinheiten sie die Kompetenzen des KMK-Rahmens „Bildung in der digitalen Welt“ (Aktualisierung vom 16.10.2026) bereits bearbeiten. Mit Arbeitsdefinition, wann eine Einheit als „digital“ zählt, Prüfhilfe, Kompetenzdetails und Abgabe als CSV-Datei.
+Eine einzelne Webseite, auf der Fachschaften und Jahrgangsteams eintragen, in welchen Unterrichtseinheiten sie die Kompetenzen des KMK-Rahmens „Bildung in der digitalen Welt“ (Aktualisierung vom 16.10.2026) bereits bearbeiten. Mit Arbeitsdefinition, wann eine Einheit als „digital“ zählt, Prüfhilfe, Kompetenzdetails und Abgabe als CSV-Datei. Eingetragen wird von der Unterrichtseinheit aus: Thema eingeben, zwei Prüffragen beantworten, passende Kompetenzen über Leitfragen in Alltagssprache ankreuzen.
 
 **Keine Datenspeicherung auf einem Server.** Einträge bleiben im Browser des genutzten Geräts. Abgegeben wird eine CSV-Datei, die die Koordination zusammenführt.
 

@@ -21,7 +21,7 @@ html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Fig
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em;text-wrap:balance}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--deep);background:var(--card);color:var(--deep);font-weight:600;cursor:pointer}.btn.pri{background:var(--deep);color:var(--bg)}.btn:focus-visible,.cell:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--deep);background:var(--card);color:var(--deep);font-weight:600;cursor:pointer}.btn.pri{background:var(--deep);color:var(--bg)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn:focus-visible,.cell:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ph{background:#ffe94d;color:#14232b;padding:0 4px;border-radius:3px}.small{font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -92,6 +92,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 
 <style>
 .mx{background:var(--sky)}.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:14px}.bar label{display:grid;gap:4px;font-weight:600;font-size:15px}.bar select,.bar input{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}#fach{min-width:15em}
+.addrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 14px}.addrow .small{max-width:60ch}.tk .lq{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
 .jgs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px;font-weight:600;font-size:15px}#jgbox{display:flex;flex-wrap:wrap;gap:6px}#jgbox label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);font-weight:600;cursor:pointer}#jgbox input{width:18px;height:18px;margin:0}
 .tally{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:15px}.tally b{font-size:22px;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 10px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
@@ -119,6 +120,7 @@ tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-
       <label for="von">Jahrgangsteam<input id="von" placeholder="z. B. Jg. 7/8"></label>
       <label for="stand">Stand<input id="stand" placeholder="MM/JJJJ" inputmode="numeric" style="width:8em"></label>
     </div>
+    <div class="addrow"><button type="button" class="btn pri" id="newu">+ Einheit eintragen</button><span class="small">Von der Unterrichtseinheit aus: Thema eingeben, Fragen beantworten, passende Kompetenzen ankreuzen. Die Einheit landet automatisch in allen passenden Zellen.</span></div>
     <div class="jgs" role="group" aria-labelledby="jgl"><span id="jgl">Unsere Jahrgänge:</span><span id="jgbox"></span></div>
     <p class="store" id="storenote"><b>Achtung auf geteilten Geräten:</b> Einträge werden nur in diesem Browser zwischengespeichert, nicht auf einem Server. Auf Pool-iPads gehen sie beim Zurücksetzen verloren. Geben Sie deshalb am Ende der Sitzung unter Schritt 3 ab.</p>
     <div class="tally" id="tally"></div>
@@ -144,10 +146,33 @@ tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-
     <div class="row" style="margin-top:12px"><button type="button" class="btn" id="addent">+ Weitere Einheit</button><button type="button" class="btn pri" id="close">Fertig</button></div>
   </div>
 </div>
+<style>
+.ub{max-width:760px}.uf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:10px 0}.uf label{display:grid;gap:3px;font-size:14px;font-weight:600}.uf input,.uf select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);width:100%}
+.uq{border:1.5px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0;display:grid;gap:8px}.uq .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:0;border:0}.uq p{margin:0;font-size:15px}
+.uwarn{font-size:14px;font-weight:600;padding:8px 10px;border-radius:8px;background:var(--warn)}
+.ua{font-weight:800;color:var(--deep);margin:12px 0 4px;font-size:15px}.ut{display:grid;gap:4px}
+.ut label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px}.ut label.on{border-color:var(--deep);background:var(--sky)}.ut input{width:20px;height:20px;margin:2px 0 0}.ut small{display:block;color:var(--mut);font-size:13px}
+.uki{display:flex!important;grid-template-columns:none!important;gap:8px;margin:2px 0 6px 32px;font-size:14px!important;border:0!important;background:none!important;padding:2px 0!important}
+.ufoot{position:sticky;bottom:-20px;background:var(--bg);padding:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px}
+@media(max-width:600px){.uf{grid-template-columns:1fr}.uq .q{grid-template-columns:1fr}}
+</style>
+<div class="dlg" id="udlg" role="dialog" aria-modal="true" aria-labelledby="ut">
+  <div class="box ub">
+    <h3 id="ut">Einheit eintragen</h3><div class="small" id="us"></div>
+    <div class="uf"><label for="uth">Thema der Einheit<input id="uth" placeholder="z. B. Short Story, Leseverstehen"></label><label for="ujg">Jahrgang<select id="ujg"></select></label><label for="umat" style="grid-column:1/-1">Material oder Tool (optional)<input id="umat" placeholder="z. B. IServ-Office, Arbeitsblatt"></label></div>
+    <div class="uq"><b style="font-size:15px">Zählt die Einheit?</b>
+      <div class="q"><p>Ist die digitale Welt Thema der Einheit? <span class="small">(Weg A, auch ohne Geräte)</span></p><div class="yn" data-uq="a"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+      <div class="q"><p>Nutzen die Schüler*innen selbst digitale Werkzeuge mit Mehrwert? <span class="small">(Weg B)</span></p><div class="yn" data-uq="b"><button type="button" data-v="1" aria-pressed="false">Ja</button><button type="button" data-v="0" aria-pressed="false">Nein</button></div></div>
+      <div class="uwarn" id="uw" hidden>Zählt nicht: Weder ist die digitale Welt Thema, noch nutzen Schüler*innen selbst Werkzeuge mit Mehrwert. Präsentation der Lehrkraft oder PDF statt Kopie reichen nicht.</div>
+    </div>
+    <div id="ulist"><p style="margin:6px 0 0;font-size:15px"><b>Welche Kompetenzen werden gezielt bearbeitet?</b> Nur ankreuzen, wozu es ein Lernziel, eine Aufgabe oder ein Ergebnis gibt. Meist sind es eine bis drei.</p><div id="utk"></div></div>
+    <div class="ufoot"><span class="small" id="ucount">Noch keine Kompetenz gewählt</span><span style="display:flex;gap:8px"><button type="button" class="btn" id="ucancel">Abbrechen</button><button type="button" class="btn pri" id="usave" disabled>Eintragen</button></span></div>
+  </div>
+</div>
 <div class="toast" id="toast"><span id="tmsg"></span><button type="button" id="tundo">Rückgängig</button></div>
 
 <style>
-.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.exc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}.exc ol{margin:0;padding-left:1.2em;font-size:15px}.exc textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:8px;padding:8px;font-size:14px;background:var(--bg)}.msg{font-size:14px;font-weight:600;color:var(--deep);min-height:1.2em}
+.sum{margin:0;padding:10px 12px;border-radius:8px;background:var(--sky);font-size:15px}.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.exc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}.exc ol{margin:0;padding-left:1.2em;font-size:15px}.exc textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:8px;padding:8px;font-size:14px;background:var(--bg)}.msg{font-size:14px;font-weight:600;color:var(--deep);min-height:1.2em}
 @media(max-width:900px){.ex{grid-template-columns:1fr}}
 </style>
 <section class="band" id="export">
@@ -157,7 +182,7 @@ tr.det td{background:var(--card);padding:12px 14px}.det .grid{display:grid;grid-
     <div class="ex">
       <div class="exc"><h3>1. CSV-Datei speichern</h3>
         <p>Gespeichert werden das gewählte Fachblatt und die oben gewählten Jahrgänge. Dateiname: <b id="fnprev"></b></p>
-        <button type="button" class="btn pri" id="dl">CSV-Datei speichern</button><div class="msg" id="mc"></div>
+        <p class="sum" id="sum"></p><button type="button" class="btn pri" id="dl">CSV-Datei speichern</button><div class="msg" id="mc"></div>
         <details id="fbbox"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Speichern klappt nicht?</summary>
           <p class="small">Kopieren Sie den Text und schicken Sie ihn per Mail an <span data-cfg="kontaktMail"></span>, Betreff: der Dateiname von oben.</p>
           <button type="button" class="btn" id="cpc">CSV als Text kopieren</button>
@@ -251,7 +276,7 @@ function render(){
   let area=0,filled=0,kic=0;
   D.tks.forEach(tk=>{const a=+tk.id[0];
     if(a!==area){area=a;h+=`<tr class="area"><th colspan="${V.length+1}">${a} ${esc(AREAS[a])}</th></tr>`}
-    h+=`<tr><th class="tk" scope="row"><button type="button" data-tk="${tk.id}" aria-expanded="${open===tk.id}">${tk.id} ${esc(tk.t)}${hasKI(tk)?'<span class="kitag">KI</span>':''}<small>${open===tk.id?'Details schließen':'Details'}</small></button></th>`;
+    h+=`<tr><th class="tk" scope="row"><button type="button" data-tk="${tk.id}" aria-expanded="${open===tk.id}">${tk.id} ${esc(tk.t)}${hasKI(tk)?'<span class="kitag">KI</span>':''}<span class="lq">${esc(tk.q||'')}</span><small>${open===tk.id?'Details schließen':'Details'}</small></button></th>`;
     V.forEach(j=>{if(F.nu[j]){h+=`<td class="nu"><span class="cell" aria-label="${esc(tk.id+', '+j)}: nicht unterrichtet">n. u.</span></td>`;return}const es=F.cells[tk.id+'|'+j]||[];if(es.length)filled++;if(es.some(e=>e.ki))kic++;
       h+=`<td><button type="button" class="cell" data-c="${tk.id}|${j}" aria-label="${esc(tk.id+' '+tk.t+', '+j)}">${es.length?es.map(e=>`<span class="e${e.kern?' k':''}">${e.ki?'<b>KI:</b> ':''}${esc(e.t)}${e.m?', '+esc(e.m):''}</span>`).join(''):'<span class="add">+ eintragen</span>'}</button></td>`});
     h+='</tr>';
@@ -259,6 +284,8 @@ function render(){
       h+=`<tr class="det"><td colspan="${V.length+1}"><div class="grid"><div><b>Unterkompetenzen (sinngemäß)</b><ul>${tk.u.map(u=>`<li>${u[0]} ${esc(u[1])}${u[2]?' <span class="kitag" style="font-size:11px;color:var(--ki);border:1px solid var(--ki);border-radius:4px;padding:0 3px">KI</span>':''}</li>`).join('')}</ul><p style="margin:.4em 0 0;font-size:15px"><b>KI-Bezug, Maßstab für „KI:“:</b> ${esc(tk.ki)}</p></div><div><b>Lernende: Niveaustufen</b><div class="lv"><div><b>grundlegend</b>${esc(lv[0])}</div><div><b>fortgeschritten</b>${esc(lv[1])}</div><div><b>vertieft</b>${esc(lv[2])}</div></div><p class="small" style="margin:.5em 0 0">Lesehilfe, wird nicht abgefragt. Weitere Perspektiven in den Reflexionskarten.</p></div></div></td></tr>`}
   });
   $('mt').innerHTML=h+'</tbody>';
+  {const units=new Set(),cells=new Set();let kc=0;V.filter(j=>!F.nu[j]).forEach(j=>D.tks.forEach(tk=>{const es=(F.cells[tk.id+'|'+j]||[]).filter(e=>!e.kern);if(es.length){cells.add(tk.id+j);if(es.some(e=>e.ki))kc++}es.forEach(e=>units.add(j+'|'+e.t.toLowerCase()))}));
+   $('sum').textContent=units.size?`Ihr Team gibt ${units.size} Einheit${units.size>1?'en':''} in ${cells.size} Zelle${cells.size>1?'n':''} ab, davon ${kc} mit „KI:“. Vorbefüllte Kernmodule sind nicht mitgezählt.`:'Noch keine eigenen Einheiten eingetragen. Vorbefüllte Kernmodule sind nicht mitgezählt.'}
   $('tally').innerHTML=`<span><b>${filled}</b> von ${22*V.filter(j=>!F.nu[j]).length} Zellen gefüllt</span><span><b>${kic}</b> Zellen mit „KI:“</span><span class="small" style="align-self:center">Eine Zelle zählt einmal, egal wie viele Einheiten darin stehen.</span>`;
 }
 $('mt').addEventListener('change',ev=>{const j=ev.target.dataset&&ev.target.dataset.nu;if(!j)return;const F=fd(cur);
@@ -338,6 +365,35 @@ $('file').onchange=ev=>{const fl=ev.target.files[0];if(!fl)return;const rd=new F
 $('ldp').onclick=()=>load($('paste').value);
 $('clr').onclick=()=>{$('ml').innerHTML='Alle Einträge von <b>'+esc(cur)+'</b> löschen? Die Kernmodule werden wiederhergestellt. <button type="button" class="btn pri" id="okc">Leeren</button> <button type="button" class="btn" id="noc">Abbrechen</button>';
   $('okc').onclick=()=>{const old=JSON.parse(JSON.stringify(fd(cur))),f=cur;S.f[cur]=seed(cur);save();render();$('ml').textContent='';toast('Fachblatt geleert.',()=>{S.f[f]=old;save();render()})};$('noc').onclick=()=>{$('ml').textContent=''}};
+/* Einheit eintragen */
+const UA={};let usel={};
+function uopen(){const F=fd(cur);const V=vis().filter(j=>!F.nu[j]);if(!V.length){toast('Bitte zuerst mindestens einen unterrichteten Jahrgang wählen.');return}
+  lastFocus=document.activeElement;$('us').textContent=cur+(F.von?' · '+F.von:'');
+  $('ujg').innerHTML=V.map(j=>`<option value="${j}">${j.replace('JG','Jahrgang ').replace('OS','Oberstufe')}</option>`).join('');
+  $('uth').value='';$('umat').value='';usel={};for(const k in UA)delete UA[k];
+  document.querySelectorAll('#udlg .yn button').forEach(b=>b.setAttribute('aria-pressed','false'));udraw();$('udlg').classList.add('open');setTimeout(()=>$('uth').focus(),30)}
+function udraw(){const j=$('ujg').value;let a=0,h='';
+  D.tks.forEach(tk=>{const ar=+tk.id[0];if(ar!==a){a=ar;h+=`<div class="ua">${a} ${esc(AREAS[a])}</div><div class="ut">`}
+    const on=!!usel[tk.id];const ki=hasKI(tk);
+    h+=`<label class="${on?'on':''}"><input type="checkbox" data-ut="${tk.id}" ${on?'checked':''}><span>${esc(tk.q||tk.t)}<small>${tk.id} ${esc(tk.t)}</small></span></label>`;
+    if(on&&ki)h+=`<label class="uki"><input type="checkbox" data-uki="${tk.id}" ${usel[tk.id].ki?'checked':''} ${j==='JG5'?'disabled':''}> KI-Aspekt bearbeitet${j==='JG5'?' (Klasse 5 arbeitet KI-frei)':''}</label>`;
+    const nxt=D.tks[D.tks.indexOf(tk)+1];if(!nxt||+nxt.id[0]!==a)h+='</div>'});
+  $('utk').innerHTML=h;ucheck()}
+function ucheck(){const n=Object.keys(usel).length;const no=UA.a===false&&UA.b===false;$('uw').hidden=!no;
+  $('ucount').textContent=n?`${n} Kompetenz${n>1?'en':''} gewählt`+(n>3?': Wirklich alle gezielt bearbeitet?':''):'Noch keine Kompetenz gewählt';
+  $('usave').disabled=no||!n||!$('uth').value.trim()}
+document.querySelectorAll('#udlg .yn').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;UA[g.dataset.uq]=b.dataset.v==='1';g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));ucheck()}));
+$('utk').addEventListener('change',ev=>{const t=ev.target;if(t.dataset.ut){if(t.checked)usel[t.dataset.ut]={ki:false};else delete usel[t.dataset.ut];const y=window.scrollY;udraw();$('utk').querySelector(`[data-ut="${t.dataset.ut}"]`)?.focus()}
+  else if(t.dataset.uki){usel[t.dataset.uki].ki=t.checked}});
+$('uth').addEventListener('input',ucheck);$('ujg').addEventListener('change',()=>{if($('ujg').value==='JG5')for(const k in usel)usel[k].ki=false;udraw()});
+function uclose(){$('udlg').classList.remove('open');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('ucancel').onclick=uclose;$('udlg').addEventListener('click',ev=>{if(ev.target.id==='udlg')uclose()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('udlg').classList.contains('open'))uclose()});
+$('usave').onclick=()=>{const F=fd(cur),j=$('ujg').value,th=$('uth').value.trim(),m=$('umat').value.trim();const ids=Object.keys(usel);
+  const before=JSON.parse(JSON.stringify(F.cells));
+  ids.forEach(id=>{const c=id+'|'+j;(F.cells[c]=F.cells[c]||[]).push({t:th,m,ki:!!usel[id].ki&&j!=='JG5',kern:false})});
+  save();uclose();render();toast(`„${th}“ in ${ids.length} Zelle${ids.length>1?'n':''} eingetragen.`,()=>{F.cells=before;save();render()})};
+$('newu').onclick=uopen;
 render();judge();
 }
 </script>
